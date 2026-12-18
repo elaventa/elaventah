@@ -1,0 +1,50 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import WorkCover from '../../components/WorkCover.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { works, site } from '../../data/site';
+import { breadcrumbs, webPage } from '../../data/schema';
+
+const title = 'Our Work: Website Design & Development Portfolio';
+const description = 'Selected websites designed and built by Elaventah: a Goa tattoo studio, a Kashmir travel agency and an industrial metal fabrication company.';
+const list = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  itemListElement: works.map((w, i) => ({ '@type': 'ListItem', position: i + 1, url: `${site.url}/work/${w.slug}/`, name: w.name })),
+};
+---
+<Base title={title} description={description} jsonLd={[webPage(title, '/work/', description, 'CollectionPage'), breadcrumbs([{ name: 'Work', path: '/work/' }]), list]}>
+  <PageHero eyebrow="Portfolio" crumbs={[{ name: 'Work', href: '/work/' }]}>
+    <Fragment slot="title">Work we are <span class="italic gold">proud to sign.</span></Fragment>
+    <Fragment slot="lede">Every project is a different business with a different customer. Here is how we helped a few of them look their best online.</Fragment>
+  </PageHero>
+  <section class="wrap wl">
+    {works.map((w, i) => (
+      <a href={`/work/${w.slug}/`} class:list={['wl-item', { flip: i % 2 === 1 }]} data-cursor="View" data-reveal>
+        <div class="wl-media" data-tilt><WorkCover work={w} /></div>
+        <div class="wl-info">
+          <span class="wl-meta">{w.category} · {w.location} · {w.year}</span>
+          <h2 class="wl-t">{w.name}</h2>
+          <p class="muted">{w.summary}</p>
+          <ul class="wl-stack">{w.stack.map((t) => <li>{t}</li>)}</ul>
+          <span class="wl-cta">Read the case study <span class="arrow">→</span></span>
+        </div>
+      </a>
+    ))}
+  </section>
+  <CtaBand title="Your business could be next." />
+</Base>
+<style>
+  .wl { display: grid; gap: clamp(4rem, 9vw, 8rem); padding-bottom: 6rem; }
+  .wl-item { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+  .wl-item.flip .wl-media { order: 2; }
+  .wl-media { aspect-ratio: 5 / 4; border-radius: 24px; overflow: hidden; border: 1px solid var(--line-2); box-shadow: 0 40px 100px rgba(0,0,0,.5); }
+  .wl-info { display: grid; gap: 1.1rem; }
+  .wl-meta { font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
+  .wl-t { font-size: clamp(2.6rem, 5vw, 4.5rem); }
+  .wl-stack { list-style: none; padding: 0; margin: 0; display: flex; gap: .5rem; flex-wrap: wrap; }
+  .wl-stack li { font-size: .75rem; padding: .35rem .8rem; border: 1px solid var(--line); border-radius: 99px; color: var(--muted); }
+  .wl-cta { font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-hi); margin-top: .5rem; }
+  @media (max-width: 860px) { .wl-item { grid-template-columns: 1fr; } .wl-item.flip .wl-media { order: 0; } }
+</style>

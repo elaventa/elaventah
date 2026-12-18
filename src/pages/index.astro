@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Marquee from '../components/Marquee.astro';
+import Manifesto from '../components/Manifesto.astro';
+import ServicesGrid from '../components/ServicesGrid.astro';
+import WorksStack from '../components/WorksStack.astro';
+import Packages from '../components/Packages.astro';
+import ProcessRail from '../components/ProcessRail.astro';
+import Promise from '../components/Promise.astro';
+import Faq from '../components/Faq.astro';
+import { faqs, site } from '../data/site';
+import { faqSchema, webPage } from '../data/schema';
+
+const title = 'Elaventah | Website Design & Development Studio, from ₹2,500';
+const description = 'Elaventah designs and builds fast, premium, SEO-ready websites for growing businesses. Free live demo, packages from ₹2,500, and you pay only when you are happy.';
+---
+<Base title={title} description={description} preloader jsonLd={[webPage(site.name, '/', description, 'WebPage'), faqSchema(faqs)]}>
+  <Hero />
+  <Marquee />
+  <Manifesto />
+  <ServicesGrid />
+  <WorksStack />
+  <ProcessRail />
+  <Packages />
+  <Promise />
+  <Faq items={faqs} />
+</Base>

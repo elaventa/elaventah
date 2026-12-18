@@ -1,0 +1,82 @@
+---
+import Base from '../../layouts/Base.astro';
+import WorkCover from '../../components/WorkCover.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { works, site, type Work } from '../../data/site';
+import { breadcrumbs } from '../../data/schema';
+
+export function getStaticPaths() {
+  return works.map((w, i) => ({ params: { slug: w.slug }, props: { w, next: works[(i + 1) % works.length] } }));
+}
+const { w, next } = Astro.props as { w: Work; next: Work };
+const path = `/work/${w.slug}/`;
+const title = `${w.name} | ${w.category} Website Case Study`;
+const description = `${w.summary} See how Elaventah designed and built the ${w.client} website.`;
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: `${w.client} website`,
+  description: w.summary,
+  url: `${site.url}${path}`,
+  creator: { '@id': `${site.url}/#organization` },
+  dateCreated: w.year,
+  keywords: [...w.stack, w.category].join(', '),
+  ...(w.url ? { sameAs: w.url } : {}),
+};
+---
+<Base title={title} description={description} jsonLd={[ld, breadcrumbs([{ name: 'Work', path: '/work/' }, { name: w.name, path }])]}>
+  <section class="page-hero cs-hero">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/work/">Work</a><span>/</span><a href={path}>{w.name}</a></nav>
+      <p class="eyebrow" data-reveal>{w.category} · {w.location}</p>
+      <h1 data-split>{w.name}</h1>
+      <p class="lede" data-reveal>{w.summary}</p>
+      <dl class="facts" data-reveal>
+        <div><dt>Client</dt><dd>{w.client}</dd></div>
+        <div><dt>Year</dt><dd>{w.year}</dd></div>
+        <div><dt>Stack</dt><dd>{w.stack.join(', ')}</dd></div>
+        {w.url && <div><dt>Live site</dt><dd><a class="link-u" href={w.url} target="_blank" rel="noopener">{new URL(w.url).host} ↗</a></dd></div>}
+      </dl>
+    </div>
+  </section>
+  <div class="wrap"><div class="cs-cover" data-reveal><WorkCover work={w} /></div></div>
+
+  <section class="section wrap cs-body">
+    <div class="cs-row">
+      <h2 class="h3">The challenge</h2>
+      <p data-reveal>{w.challenge}</p>
+    </div>
+    <div class="cs-row">
+      <h2 class="h3">What we built</h2>
+      <p data-reveal>{w.solution}</p>
+    </div>
+    <div class="cs-row">
+      <h2 class="h3">Scope</h2>
+      <ul class="cs-scope" data-reveal>{w.scope.map((s) => <li>{s}</li>)}</ul>
+    </div>
+  </section>
+
+  <a href={`/work/${next.slug}/`} class="next wrap" data-cursor="Next">
+    <span class="eyebrow">Next project</span>
+    <span class="next-t">{next.name} <span class="arrow">→</span></span>
+  </a>
+  <CtaBand />
+</Base>
+<style>
+  .cs-hero h1 { margin-top: 1.25rem; }
+  .facts { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 1rem 3.5rem; margin: 2.5rem 0 0; }
+  .facts dt { font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--faint); }
+  .facts dd { margin: .3rem 0 0; color: var(--ink); }
+  .cs-cover { aspect-ratio: 5 / 4; max-height: 82vh; width: 100%; border-radius: 28px; overflow: hidden; border: 1px solid var(--line-2); box-shadow: 0 50px 120px rgba(0,0,0,.6); }
+  .cs-body { display: grid; gap: 3.5rem; }
+  .cs-row { display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; padding-top: 2rem; border-top: 1px solid var(--line-2); }
+  .cs-row p { color: var(--muted); font-size: 1.15rem; max-width: 60ch; }
+  .cs-scope { list-style: none; padding: 0; margin: 0; display: flex; gap: .6rem; flex-wrap: wrap; }
+  .cs-scope li { padding: .5rem 1rem; border: 1px solid var(--line); border-radius: 99px; color: var(--muted); font-size: .9rem; }
+  .next { display: grid; gap: 1rem; padding-block: 4rem; border-top: 1px solid var(--line-2); }
+  .next-t { font-family: var(--serif); font-size: clamp(2.8rem, 7vw, 6rem); line-height: 1; transition: color .4s; }
+  .next:hover .next-t { color: var(--gold-hi); }
+  .next .arrow { display: inline-block; transition: transform .6s var(--ease); }
+  .next:hover .arrow { transform: translateX(14px); }
+  @media (max-width: 860px) { .cs-row { grid-template-columns: 1fr; } .facts { grid-template-columns: 1fr 1fr; } }
+</style>

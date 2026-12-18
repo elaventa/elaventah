@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ServicesGrid from '../../components/ServicesGrid.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { services, site } from '../../data/site';
+import { breadcrumbs, webPage } from '../../data/schema';
+
+const title = 'Web Design, Development & SEO Services';
+const description = 'Website design, development, e-commerce, SEO, landing pages and ongoing IT support from Elaventah. Studio-quality work at small-business prices.';
+const list = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  itemListElement: services.map((s, i) => ({ '@type': 'ListItem', position: i + 1, url: `${site.url}/services/${s.slug}/`, name: s.title })),
+};
+---
+<Base title={title} description={description} jsonLd={[webPage(title, '/services/', description, 'CollectionPage'), breadcrumbs([{ name: 'Services', path: '/services/' }]), list]}>
+  <PageHero eyebrow="Services" crumbs={[{ name: 'Services', href: '/services/' }]}>
+    <Fragment slot="title">Everything it takes to <span class="italic gold">win online.</span></Fragment>
+    <Fragment slot="lede">Six services, one team. From the first sketch to the hundredth update, we handle the craft so you can run your business.</Fragment>
+  </PageHero>
+  <ServicesGrid heading={false} />
+  <CtaBand />
+</Base>

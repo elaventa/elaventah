@@ -1,0 +1,73 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Packages from '../components/Packages.astro';
+import Promise from '../components/Promise.astro';
+import Faq from '../components/Faq.astro';
+import { faqs } from '../data/site';
+import { breadcrumbs, faqSchema, webPage } from '../data/schema';
+
+const title = 'Website Packages & Pricing | From ₹2,500';
+const description = 'Transparent website pricing: Launch one-page site for ₹2,500, Growth 3-page website for ₹7,000, or a Custom quote for e-commerce and web apps. Pay after approval.';
+const rows: [string, string | boolean, string | boolean, string | boolean][] = [
+  ['Pages', '1', 'Up to 3', 'Unlimited'],
+  ['Custom design', true, true, true],
+  ['Mobile-first, responsive', true, true, true],
+  ['WhatsApp & call buttons', true, true, true],
+  ['Contact form', true, true, true],
+  ['Deployment to your domain + HTTPS', true, true, true],
+  ['On-page SEO basics', true, true, true],
+  ['Sitemap, schema markup & Search Console', false, true, true],
+  ['Google Business Profile setup', false, true, true],
+  ['Scroll animations & interactions', false, true, true],
+  ['Content management / admin panel', false, false, true],
+  ['E-commerce & online payments', false, false, true],
+  ['Integrations & custom features', false, false, true],
+  ['Rounds of changes', '2', '3', 'Agreed per project'],
+  ['Free support after launch', '30 days', '60 days', 'Priority plan'],
+];
+const pricingFaqs = faqs.filter((f) => /cost|pay|domain|after launch/i.test(f.q));
+---
+<Base title={title} description={description} jsonLd={[webPage(title, '/packages/', description), breadcrumbs([{ name: 'Packages', path: '/packages/' }]), faqSchema(pricingFaqs)]}>
+  <PageHero eyebrow="Packages & pricing" crumbs={[{ name: 'Packages', href: '/packages/' }]}>
+    <Fragment slot="title">Premium websites, <span class="italic gold">honest prices.</span></Fragment>
+    <Fragment slot="lede">Pick a package or ask for a custom quote. Either way, you see a working demo first and pay only after you approve the finished site.</Fragment>
+  </PageHero>
+  <Packages heading={false} />
+
+  <section class="section cmp">
+    <div class="wrap">
+      <h2 class="h2" data-split>Compare <span class="italic gold">side by side</span></h2>
+      <div class="tbl-wrap" data-reveal>
+        <table class="tbl">
+          <thead><tr><th scope="col">Feature</th><th scope="col">Launch<br /><span>₹2,500</span></th><th scope="col" class="hl">Growth<br /><span>₹7,000</span></th><th scope="col">Custom<br /><span>Quote</span></th></tr></thead>
+          <tbody>
+            {rows.map(([f, ...v]) => (
+              <tr>
+                <th scope="row">{f}</th>
+                {v.map((c, i) => <td class:list={{ hl: i === 1 }}>{c === true ? <span class="yes" aria-label="Included">✓</span> : c === false ? <span class="no" aria-label="Not included">—</span> : c}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <Promise />
+  <Faq items={pricingFaqs} title="Pricing questions" />
+</Base>
+<style>
+  .cmp .h2 { margin-bottom: 3rem; }
+  .tbl-wrap { overflow-x: auto; border: 1px solid var(--line-2); border-radius: 22px; }
+  .tbl { width: 100%; border-collapse: collapse; min-width: 640px; font-size: .95rem; }
+  .tbl th, .tbl td { padding: 1.1rem 1.5rem; text-align: center; border-bottom: 1px solid var(--line-2); }
+  .tbl tbody th { text-align: left; font-weight: 500; color: var(--ink); }
+  .tbl thead th { font-family: var(--serif); font-size: 1.6rem; font-weight: 500; line-height: 1.2; padding-block: 1.6rem; }
+  .tbl thead th:first-child { text-align: left; font-family: var(--sans); font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+  .tbl thead span { font-family: var(--sans); font-size: .85rem; color: var(--muted); }
+  .tbl td { color: var(--muted); }
+  .tbl .hl { background: rgba(216,181,122,.05); }
+  .yes { color: var(--gold); font-size: 1.1rem; }
+  .no { color: var(--faint); }
+  .tbl tr:last-child th, .tbl tr:last-child td { border-bottom: 0; }
+</style>

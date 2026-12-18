@@ -1,0 +1,79 @@
+---
+import { site, packages } from '../data/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>[];
+  type?: 'website' | 'article';
+}
+const { title, description = site.description, image = '/og/default.jpg', noindex = false, jsonLd = [], type = 'website' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const fullTitle = title.includes(site.name) || title.length > 52 ? title : `${title} | ${site.name}`;
+const ogImage = new URL(image, site.url).href;
+
+const orgId = `${site.url}/#organization`;
+const base = [
+  {
+    '@context': 'https://schema.org',
+    '@type': ['Organization', 'ProfessionalService'],
+    '@id': orgId,
+    name: site.name,
+    legalName: site.legalName,
+    url: site.url,
+    logo: `${site.url}/icon-512.png`,
+    image: `${site.url}/og/default.jpg`,
+    description: site.description,
+    slogan: site.motto,
+    email: site.email,
+    telephone: site.phone,
+    foundingDate: site.founded,
+    address: { '@type': 'PostalAddress', addressCountry: site.country },
+    areaServed: 'Worldwide',
+    priceRange: '₹2,500+',
+    sameAs: Object.values(site.socials),
+    knowsAbout: ['Web design', 'Web development', 'Search engine optimization', 'E-commerce', 'Landing pages', 'Website maintenance'],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Website packages',
+      itemListElement: packages.map((p) => ({
+        '@type': 'Offer',
+        name: `${p.name} website package`,
+        description: `${p.pages}. ${p.blurb}`,
+        ...(p.price ? { price: p.price, priceCurrency: 'INR' } : {}),
+        url: `${site.url}/packages/#${p.id}`,
+      })),
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${site.url}/#website`,
+    url: site.url,
+    name: site.name,
+    publisher: { '@id': orgId },
+    inLanguage: 'en',
+  },
+];
+const all = [...base, ...jsonLd];
+---
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content="en_IN" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+{all.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}

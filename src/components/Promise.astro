@@ -1,0 +1,36 @@
+---
+const items = [
+  { t: 'See it first', p: 'A working demo on a private link before you commit to anything.' },
+  { t: 'Pay when happy', p: 'Payment is due after you approve the finished, live website.' },
+  { t: 'You own it all', p: 'Domain, code, hosting and every login are handed over to you.' },
+  { t: 'We stay', p: 'Free support after launch, then care plans that keep you running.' },
+];
+---
+<section class="section pm">
+  <div class="wrap">
+    <div class="pm-box" data-reveal>
+      <img src="/brand/mark.webp" alt="" class="pm-mark" width="420" height="420" loading="lazy" data-speed="0.25" />
+      <div class="pm-head">
+        <p class="eyebrow">The Elaventah handshake</p>
+        <h2 class="h2" data-split>Four promises in <span class="italic gold">every handshake.</span></h2>
+      </div>
+      <ol class="pm-list">
+        {items.map((it, i) => (
+          <li data-reveal><span class="pm-n">{['I', 'II', 'III', 'IV'][i]}</span><h3>{it.t}</h3><p>{it.p}</p></li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+<style>
+  .pm-box { position: relative; overflow: hidden; border-radius: 32px; border: 1px solid var(--line); padding: clamp(2rem, 6vw, 5.5rem); background: radial-gradient(ellipse 70% 90% at 100% 0%, rgba(216,181,122,.12), transparent 60%), var(--bg-2); }
+  .pm-mark { position: absolute; right: -60px; top: -40px; width: clamp(240px, 34vw, 460px); height: auto; opacity: .06; pointer-events: none; }
+  .pm-head { display: grid; gap: 1.5rem; max-width: 760px; position: relative; }
+  .pm-list { list-style: none; padding: 0; margin: clamp(3rem, 6vw, 4.5rem) 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; position: relative; }
+  .pm-list li { display: grid; gap: .6rem; align-content: start; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+  .pm-n { font-family: var(--serif); font-style: italic; color: var(--gold); font-size: 1.4rem; }
+  .pm-list h3 { font-size: 1.85rem; }
+  .pm-list p { color: var(--muted); font-size: .95rem; }
+  @media (max-width: 980px) { .pm-list { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .pm-list { grid-template-columns: 1fr; } }
+</style>

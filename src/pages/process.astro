@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Promise from '../components/Promise.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { process, site } from '../data/site';
+import { breadcrumbs, webPage } from '../data/schema';
+
+const title = 'Our Website Design Process: Demo First, Pay When Happy';
+const description = 'How Elaventah builds your website in 8 steps: requirements, live demo, refinements, approval, deployment to your domain, handover, payment after you are happy, and ongoing IT support.';
+const howTo = {
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  name: 'How Elaventah builds your website',
+  description,
+  step: process.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.title, text: s.body, url: `${site.url}/process/#step-${s.n}` })),
+};
+---
+<Base title={title} description={description} jsonLd={[webPage(title, '/process/', description), breadcrumbs([{ name: 'Process', path: '/process/' }]), howTo]}>
+  <PageHero eyebrow="Our process" crumbs={[{ name: 'Process', href: '/process/' }]}>
+    <Fragment slot="title">From hello to <span class="italic gold">happily live.</span></Fragment>
+    <Fragment slot="lede">A clear, eight-step path with no surprises. You see your website working before you commit, and you only pay once you are happy with it.</Fragment>
+  </PageHero>
+
+  <section class="section tl">
+    <div class="wrap">
+      <div class="tl-wrap">
+      <span class="tl-line" aria-hidden="true"><span data-tl-fill></span></span>
+      <ol class="tl-list">
+        {process.map((s, i) => (
+          <li id={`step-${s.n}`} class:list={['tl-item', { pay: i === 6 }]} data-reveal>
+            <div class="tl-n">{s.n}</div>
+            <div class="tl-body">
+              <p class="tl-short">{s.short}</p>
+              <h2 class="tl-t">{s.title}</h2>
+              <p class="tl-p">{s.body}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      </div>
+    </div>
+  </section>
+  <Promise />
+  <CtaBand title="Ready for step one?" text="It starts with a quick conversation about your business. No cost, no commitment." />
+</Base>
+<style>
+  .tl-wrap { position: relative; }
+  .tl-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; }
+  .tl-line { position: absolute; left: clamp(4.5rem, 12vw, 11rem); top: 0; bottom: 0; width: 1px; background: var(--line-2); }
+  .tl-line span { position: absolute; inset: 0; background: linear-gradient(var(--gold-hi), var(--gold-lo)); transform-origin: top; transform: scaleY(0); }
+  .tl-item { display: grid; grid-template-columns: clamp(4.5rem, 12vw, 11rem) 1fr; gap: clamp(1.5rem, 5vw, 5rem); padding-block: clamp(2rem, 5vw, 3.5rem); position: relative; }
+  .tl-item::after { content: ''; position: absolute; left: clamp(4.5rem, 12vw, 11rem); top: calc(clamp(2rem, 5vw, 3.5rem) + 1.2rem); width: 11px; height: 11px; border-radius: 50%; background: var(--bg); border: 1px solid var(--gold); transform: translateX(-5px); }
+  .tl-item.pay::after { background: var(--gold); box-shadow: 0 0 20px rgba(244,220,170,.6); }
+  .tl-n { font-family: var(--serif); font-size: clamp(3rem, 7vw, 6rem); line-height: .9; color: transparent; -webkit-text-stroke: 1px rgba(216,181,122,.6); }
+  .tl-body { display: grid; gap: .8rem; max-width: 640px; padding-left: clamp(.5rem, 2vw, 1.5rem); }
+  .tl-short { color: var(--gold); font-size: .8rem; letter-spacing: .18em; text-transform: uppercase; }
+  .tl-t { font-size: clamp(2rem, 4vw, 3.25rem); }
+  .pay .tl-t { color: var(--gold-hi); }
+  .tl-p { color: var(--muted); font-size: 1.05rem; }
+</style>
+<script>
+  import { gsap, reduce } from '../scripts/motion';
+  if (!reduce) gsap.to('[data-tl-fill]', { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.tl-wrap', start: 'top 60%', end: 'bottom 60%', scrub: true } });
+  else gsap.set('[data-tl-fill]', { scaleY: 1 });
+</script>

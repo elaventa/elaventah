@@ -1,0 +1,40 @@
+---
+interface Props { items: { q: string; a: string }[]; title?: string; eyebrow?: string }
+const { items, title = 'Questions, answered.', eyebrow = 'FAQ' } = Astro.props;
+---
+<section class="section fq">
+  <div class="wrap fq-grid">
+    <div class="fq-side">
+      <p class="eyebrow" data-reveal>{eyebrow}</p>
+      <h2 class="h2" data-split>{title}</h2>
+      <p class="muted" data-reveal>Something else on your mind? <a class="link-u gold-link" href="/contact/">Ask us directly.</a></p>
+    </div>
+    <div class="fq-list">
+      {items.map((f, i) => (
+        <details class="fq-item" data-reveal open={i === 0}>
+          <summary><span>{f.q}</span><i aria-hidden="true"></i></summary>
+          <div class="fq-a"><p>{f.a}</p></div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .fq-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+  .fq-side { display: grid; gap: 1.5rem; position: sticky; top: 7rem; }
+  .gold-link { color: var(--gold-hi); }
+  .fq-item { border-bottom: 1px solid var(--line-2); }
+  .fq-item:first-child { border-top: 1px solid var(--line-2); }
+  summary { list-style: none; display: flex; justify-content: space-between; gap: 1.5rem; align-items: center; padding: 1.6rem 0; cursor: pointer; font-family: var(--serif); font-size: clamp(1.35rem, 2vw, 1.7rem); line-height: 1.25; transition: color .3s; }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { color: var(--gold-hi); }
+  summary i { position: relative; flex: 0 0 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); transition: transform .5s var(--ease), background-color .3s; }
+  summary i::before, summary i::after { content: ''; position: absolute; left: 50%; top: 50%; width: 12px; height: 1px; background: var(--gold); transform: translate(-50%, -50%); }
+  summary i::after { transform: translate(-50%, -50%) rotate(90deg); transition: transform .5s var(--ease); }
+  details[open] summary i { transform: rotate(180deg); background: rgba(216,181,122,.1); }
+  details[open] summary i::after { transform: translate(-50%, -50%) rotate(0); }
+  .fq-a { color: var(--muted); padding: 0 3rem 1.8rem 0; max-width: 62ch; }
+  details[open] .fq-a { animation: fqIn .6s var(--ease); }
+  @keyframes fqIn { from { opacity: 0; transform: translateY(-6px); } }
+  @media (max-width: 860px) { .fq-grid { grid-template-columns: 1fr; } .fq-side { position: static; } .fq-a { padding-right: 0; } }
+</style>

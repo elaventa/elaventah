@@ -1,0 +1,78 @@
+---
+import { process } from '../data/site';
+---
+<section class="pr" data-pr>
+  <div class="pr-pin">
+    <div class="wrap pr-head">
+      <p class="eyebrow">Our process</p>
+      <h2 class="h2" data-split>Eight steps from hello <span class="italic gold">to happily live.</span></h2>
+    </div>
+    <div class="pr-viewport">
+      <ol class="pr-track" data-pr-track>
+        {process.map((s, i) => (
+          <li class:list={['pr-step', { pay: i === 6 }]}>
+            <span class="pr-dot" aria-hidden="true"></span>
+            <span class="pr-n">{s.n}</span>
+            <h3 class="pr-t">{s.title}</h3>
+            <p class="pr-short">{s.short}</p>
+            <p class="pr-b">{s.body}</p>
+          </li>
+        ))}
+        <li class="pr-end" aria-hidden="true"><a href="/process/" class="btn btn-ghost" tabindex="-1">The full process <span class="arrow">→</span></a></li>
+      </ol>
+      <div class="pr-line" aria-hidden="true"><span data-pr-progress></span></div>
+    </div>
+  </div>
+</section>
+<style>
+  .pr { position: relative; padding-block: clamp(5rem, 10vw, 8rem); }
+  .pr-pin { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+  .pr-head { display: grid; gap: 1.5rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .pr-viewport { position: relative; overflow: hidden; }
+  .pr-track { list-style: none; margin: 0; display: flex; gap: 0; padding: 3.5rem var(--pad) 0; width: max-content; }
+  .pr-step { position: relative; width: clamp(280px, 28vw, 380px); padding-right: 3rem; display: grid; gap: .7rem; align-content: start; }
+  .pr-dot { position: absolute; top: calc(-1.75rem - 6.5px); left: 0; width: 13px; height: 13px; border-radius: 50%; border: 1px solid var(--gold); background: var(--bg); transition: background-color .4s, box-shadow .4s; }
+  .pr-step.lit .pr-dot { background: var(--gold); box-shadow: 0 0 0 6px rgba(216,181,122,.15), 0 0 24px rgba(244,220,170,.6); }
+  .pr-n { font-family: var(--serif); font-size: 4.5rem; line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(216,181,122,.55); }
+  .pr-t { font-size: 1.9rem; }
+  .pr-short { color: var(--gold); font-size: .9rem; }
+  .pr-b { color: var(--muted); font-size: .95rem; }
+  .pay .pr-t { color: var(--gold-hi); }
+  .pr-end { display: grid; align-content: center; padding-right: var(--pad); }
+  .pr-line { position: absolute; left: 0; right: 0; top: 1.75rem; height: 1px; background: var(--line); transform: translateY(0); }
+  .pr-line span { position: absolute; inset: 0; background: linear-gradient(90deg, var(--gold-lo), var(--gold-hi)); transform-origin: left; transform: scaleX(0); }
+  @media (max-width: 900px) {
+    .pr-pin { min-height: 0; }
+    .pr-track { flex-direction: column; width: auto; padding: 0 var(--pad) 0 calc(var(--pad) + 2rem); gap: 2.5rem; }
+    .pr-step { width: auto; padding-right: 0; }
+    .pr-dot { top: .6rem; left: calc(-2rem - 6px); }
+    .pr-step .pr-dot { background: var(--gold); }
+    .pr-line { top: 0; bottom: 0; left: calc(var(--pad) + 0px); right: auto; width: 1px; height: auto; }
+    .pr-line span { transform: none; }
+    .pr-end { display: none; }
+    .pr-n { font-size: 3rem; }
+  }
+</style>
+<script>
+  import { gsap, reduce } from '../scripts/motion';
+  const section = document.querySelector<HTMLElement>('[data-pr]');
+  const track = document.querySelector<HTMLElement>('[data-pr-track]');
+  if (section && track && !reduce) {
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 901px)', () => {
+      const steps = track.querySelectorAll<HTMLElement>('.pr-step');
+      const dist = () => track.scrollWidth - window.innerWidth;
+      const tween = gsap.to(track, {
+        x: () => -dist(), ease: 'none',
+        scrollTrigger: {
+          trigger: section, start: 'top top', end: () => `+=${dist()}`, pin: '.pr-pin', scrub: 0.8, invalidateOnRefresh: true, anticipatePin: 1,
+          onUpdate: (self) => {
+            gsap.set('[data-pr-progress]', { scaleX: self.progress });
+            steps.forEach((s, i) => s.classList.toggle('lit', self.progress >= i / (steps.length - 1) - 0.02));
+          },
+        },
+      });
+      return () => tween.kill();
+    });
+  }
+</script>

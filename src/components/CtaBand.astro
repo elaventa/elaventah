@@ -1,0 +1,18 @@
+---
+interface Props { title?: string; text?: string }
+const { title = 'See your website before you pay for it.', text = 'Tell us about your business and we will build a free live demo.' } = Astro.props;
+---
+<section class="wrap cb-wrap">
+  <div class="cb" data-reveal>
+    <div>
+      <h2 class="h3">{title}</h2>
+      <p class="muted">{text}</p>
+    </div>
+    <a href="/contact/" class="btn btn-gold" data-magnetic>Get your free demo <span class="arrow">→</span></a>
+  </div>
+</section>
+<style>
+  .cb-wrap { padding-block: 2rem 5rem; }
+  .cb { display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap; padding: clamp(2rem, 4vw, 3rem); border-radius: 26px; border: 1px solid var(--line); background: linear-gradient(110deg, rgba(216,181,122,.1), rgba(216,181,122,.02) 60%); }
+  .cb > div { display: grid; gap: .6rem; max-width: 640px; }
+</style>

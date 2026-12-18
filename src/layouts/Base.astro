@@ -1,0 +1,90 @@
+---
+import '../styles/global.css';
+import Seo from '../components/Seo.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>[];
+  preloader?: boolean;
+}
+const { preloader = false, ...seo } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <Seo {...seo} />
+    <meta name="theme-color" content="#0a0908" />
+    <meta name="author" content={site.legalName} />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" href="/icon-192.png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    {preloader && (
+      <div class="pre" data-preloader aria-hidden="true">
+        <div class="pre-in">
+          <img src="/brand/mark-160.webp" alt="" width="96" height="96" />
+          <div class="pre-word">ELAVENTAH</div>
+          <div class="pre-bar"><span></span></div>
+        </div>
+      </div>
+    )}
+    <Header />
+    <main id="main"><slot /></main>
+    <Footer />
+    <a class="wa" href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hi Elaventah, I would like a website.')}`} target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp" data-magnetic>
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3z"/></svg>
+    </a>
+    <div class="cursor" aria-hidden="true"><div class="cursor-dot"></div><div class="cursor-ring"><span></span></div></div>
+    <div class="grain" aria-hidden="true"></div>
+    <script>
+      import '../scripts/motion';
+    </script>
+    {preloader && (
+      <script>
+        import { gsap } from '../scripts/motion';
+        const pre = document.querySelector<HTMLElement>('[data-preloader]')!;
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const seen = sessionStorage.getItem('elv-intro');
+        const done = () => { pre.remove(); window.dispatchEvent(new Event('intro:done')); };
+        if (reduce || seen) {
+          gsap.to(pre, { opacity: 0, duration: 0.4, onComplete: done });
+        } else {
+          sessionStorage.setItem('elv-intro', '1');
+          const tl = gsap.timeline({ onComplete: done });
+          tl.from('.pre img', { scale: 0.6, opacity: 0, duration: 1, ease: 'expo.out' })
+            .from('.pre-word', { letterSpacing: '1.2em', opacity: 0, duration: 1.1, ease: 'expo.out' }, '<0.1')
+            .to('.pre-bar span', { scaleX: 1, duration: 0.9, ease: 'power2.inOut' }, '<0.2')
+            .to('.pre-in', { y: -40, opacity: 0, duration: 0.6, ease: 'power3.in' }, '+=0.1')
+            .to(pre, { clipPath: 'inset(0 0 100% 0)', duration: 0.9, ease: 'expo.inOut' }, '-=0.2');
+          setTimeout(() => { if (document.body.contains(pre)) { tl.progress(1); } }, 5000);
+        }
+      </script>
+    )}
+  </body>
+</html>
+
+<style>
+  .pre { position: fixed; inset: 0; z-index: 150; background: var(--bg); display: grid; place-items: center; clip-path: inset(0 0 0 0); }
+  .pre-in { display: grid; justify-items: center; gap: 1.2rem; }
+  .pre img { width: 96px; height: 96px; }
+  .pre-word { font-family: var(--serif); letter-spacing: .5em; font-size: 1.15rem; color: var(--gold-hi); padding-left: .5em; }
+  .pre-bar { width: 160px; height: 1px; background: var(--line); overflow: hidden; }
+  .pre-bar span { display: block; height: 100%; background: var(--gold); transform: scaleX(0); transform-origin: left; }
+  .wa { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 50; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: #1f1a12; color: var(--gold-hi); border: 1px solid var(--line); box-shadow: 0 10px 40px rgba(0,0,0,.5); transition: background-color .3s, color .3s; }
+  .wa:hover { background: var(--gold); color: #120f0b; }
+</style>

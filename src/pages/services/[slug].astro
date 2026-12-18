@@ -1,0 +1,102 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Faq from '../../components/Faq.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { services, site, packages, inr, type Service } from '../../data/site';
+import { breadcrumbs, faqSchema } from '../../data/schema';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: Service };
+const path = `/services/${s.slug}/`;
+const others = services.filter((o) => o.slug !== s.slug).slice(0, 3);
+const serviceLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: s.title,
+  serviceType: s.title,
+  description: s.metaDescription,
+  url: `${site.url}${path}`,
+  provider: { '@id': `${site.url}/#organization` },
+  areaServed: 'Worldwide',
+  offers: packages.filter((p) => p.price).map((p) => ({ '@type': 'Offer', name: p.name, price: p.price, priceCurrency: 'INR' })),
+};
+---
+<Base title={s.metaTitle} description={s.metaDescription} jsonLd={[serviceLd, breadcrumbs([{ name: 'Services', path: '/services/' }, { name: s.title, path }]), faqSchema(s.faqs)]}>
+  <PageHero eyebrow="Service" crumbs={[{ name: 'Services', href: '/services/' }, { name: s.title, href: path }]}>
+    <Fragment slot="title">{s.title.split(' ').slice(0, -1).join(' ') + ' '}<span class="italic gold">{s.title.split(' ').slice(-1)}</span></Fragment>
+    <Fragment slot="lede">{s.intro}</Fragment>
+    <div class="hero-ctas" data-reveal>
+      <a href="/contact/" class="btn btn-gold" data-magnetic>Get a free demo <span class="arrow">→</span></a>
+      <a href="/packages/" class="btn btn-ghost" data-magnetic>From {inr(2500)}</a>
+    </div>
+  </PageHero>
+
+  <section class="section pts">
+    <div class="wrap">
+      <h2 class="h2 pts-h" data-split>How we approach <span class="italic gold">{s.title.toLowerCase()}</span></h2>
+      <div class="pts-grid">
+        {s.points.map((p, i) => (
+          <article class="pt" data-reveal>
+            <span class="pt-n">0{i + 1}</span>
+            <h3>{p.h}</h3>
+            <p>{p.p}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section dl">
+    <div class="wrap dl-grid">
+      <div>
+        <p class="eyebrow" data-reveal>What you get</p>
+        <h2 class="h2" data-split>Deliverables</h2>
+      </div>
+      <ul class="dl-list">
+        {s.deliverables.map((d) => <li data-reveal><span>✦</span>{d}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <Faq items={s.faqs} title={`${s.title}: common questions`} />
+
+  <section class="wrap rel">
+    <p class="eyebrow">Related services</p>
+    <div class="rel-grid">
+      {others.map((o) => (
+        <a href={`/services/${o.slug}/`} class="rel-card" data-reveal>
+          <h3>{o.title}</h3>
+          <p>{o.short}</p>
+          <span class="arrow">→</span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <CtaBand />
+</Base>
+<style>
+  .hero-ctas { display: flex; gap: .9rem; flex-wrap: wrap; margin-top: 2.5rem; }
+  .pts-h { max-width: 16ch; margin-bottom: clamp(3rem, 5vw, 4.5rem); }
+  .pts-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+  .pt { padding: clamp(1.75rem, 3vw, 2.5rem); border: 1px solid var(--line-2); border-radius: 22px; background: var(--bg-2); display: grid; gap: .8rem; }
+  .pt-n { font-family: var(--serif); font-style: italic; color: var(--gold); font-size: 1.3rem; }
+  .pt h3 { font-size: 2rem; }
+  .pt p { color: var(--muted); }
+  .dl-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 3rem; align-items: start; }
+  .dl-grid > div { display: grid; gap: 1.25rem; }
+  .dl-list { list-style: none; padding: 0; margin: 0; }
+  .dl-list li { display: flex; gap: 1rem; align-items: baseline; padding: 1.3rem 0; border-bottom: 1px solid var(--line-2); font-family: var(--serif); font-size: clamp(1.4rem, 2.2vw, 1.9rem); }
+  .dl-list span { color: var(--gold); font-size: .8rem; }
+  .rel { padding-block: 2rem 4rem; display: grid; gap: 2rem; }
+  .rel-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .rel-card { padding: 1.75rem; border: 1px solid var(--line-2); border-radius: 20px; display: grid; gap: .6rem; transition: border-color .4s, background-color .4s; }
+  .rel-card:hover { border-color: var(--line); background: var(--bg-2); }
+  .rel-card h3 { font-size: 1.7rem; }
+  .rel-card p { color: var(--muted); font-size: .93rem; }
+  .rel-card .arrow { color: var(--gold); transition: transform .5s var(--ease); }
+  .rel-card:hover .arrow { transform: translateX(6px); }
+  @media (max-width: 860px) { .pts-grid, .rel-grid, .dl-grid { grid-template-columns: 1fr; } }
+</style>

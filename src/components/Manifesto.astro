@@ -1,0 +1,36 @@
+---
+const text = 'Most small businesses are stuck between cheap templates that look like everyone else and agencies that charge a fortune before showing a single pixel. We built Elaventah to be the third option: studio-grade design, modern engineering, and a promise that you see the real thing working before you pay a rupee.';
+const words = text.split(' ');
+---
+<section class="section mf" id="intro">
+  <div class="wrap mf-grid">
+    <p class="eyebrow" data-reveal>Why Elaventah</p>
+    <div>
+      <p class="mf-text" data-scrub>{words.map((w) => <span class="sw">{w} </span>)}</p>
+      <div class="mf-stats">
+        <div class="stat" data-reveal><span class="num">₹<span data-count="0">0</span></span><span class="lbl">Upfront to see your demo</span></div>
+        <div class="stat" data-reveal><span class="num"><span data-count="100">100</span>%</span><span class="lbl">Ownership of code, domain &amp; logins</span></div>
+        <div class="stat" data-reveal><span class="num">₹<span data-count="2500">2,500</span></span><span class="lbl">Starting price for a complete website</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+  .mf-grid { display: grid; grid-template-columns: 1fr 3fr; gap: 3rem; }
+  .mf-text { font-family: var(--serif); font-size: clamp(1.8rem, 3.6vw, 3.25rem); line-height: 1.18; }
+  .sw { color: var(--ink); }
+  :global(.js) .sw { color: rgba(241, 235, 225, .14); transition: color .2s; }
+  .mf-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: clamp(3rem, 6vw, 5rem); padding-top: 2.5rem; border-top: 1px solid var(--line-2); }
+  .stat { display: grid; gap: .5rem; }
+  .num { font-family: var(--serif); font-size: clamp(2.6rem, 5vw, 4.25rem); line-height: 1; color: var(--gold-hi); }
+  .lbl { color: var(--muted); font-size: .9rem; max-width: 22ch; }
+  @media (max-width: 860px) { .mf-grid { grid-template-columns: 1fr; } .mf-stats { grid-template-columns: 1fr; gap: 1.5rem; } }
+  @media (prefers-reduced-motion: reduce) { :global(.js) .sw { color: var(--ink); } }
+</style>
+<script>
+  import { gsap, reduce } from '../scripts/motion';
+  const words = document.querySelectorAll<HTMLElement>('[data-scrub] .sw');
+  if (!reduce && words.length) {
+    gsap.to(words, { color: '#f1ebe1', stagger: 0.1, ease: 'none', scrollTrigger: { trigger: '[data-scrub]', start: 'top 80%', end: 'bottom 45%', scrub: true } });
+  }
+</script>
