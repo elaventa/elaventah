@@ -1,5 +1,6 @@
 ---
-import { site, nav, services } from '../data/site';
+import { site, nav, services, waLink, telLink } from '../data/site';
+import { WA_ICON, CALL_ICON } from './icons';
 const year = new Date().getFullYear();
 ---
 <footer class="ftr">
@@ -8,8 +9,8 @@ const year = new Date().getFullYear();
       <p class="eyebrow" data-reveal>Ready when you are</p>
       <h2 class="cta-h" data-split>Let’s shake hands<br /><span class="italic gold">on your new website.</span></h2>
       <div class="cta-row" data-reveal>
-        <a href="/contact/" class="btn btn-gold" data-magnetic>Start a project <span class="arrow">→</span></a>
-        <a href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hi Elaventah, I would like a website.')}`} target="_blank" rel="noopener" class="btn btn-ghost" data-magnetic>Chat on WhatsApp</a>
+        <a href={waLink()} target="_blank" rel="noopener" class="btn btn-gold" data-magnetic><Fragment set:html={WA_ICON} /> Chat on WhatsApp</a>
+        <a href={telLink()} class="btn btn-ghost" data-magnetic><Fragment set:html={CALL_ICON} /> Call {site.phone}</a>
       </div>
     </div>
 
@@ -30,12 +31,10 @@ const year = new Date().getFullYear();
         <ul>{services.map((s) => <li><a class="link-u" href={`/services/${s.slug}/`}>{s.title}</a></li>)}</ul>
       </div>
       <div class="col">
-        <h3 class="col-h">Say hello</h3>
+        <h3 class="col-h">Talk to us</h3>
         <ul>
-          <li><a class="link-u" href={`mailto:${site.email}`}>{site.email}</a></li>
-          <li><a class="link-u" href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></li>
-          <li><a class="link-u" href={site.socials.instagram} target="_blank" rel="noopener">Instagram</a></li>
-          <li><a class="link-u" href={site.socials.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a class="link-u" href={waLink()} target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a class="link-u" href={telLink()}>{site.phone}</a></li>
         </ul>
       </div>
     </div>

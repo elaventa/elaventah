@@ -1,5 +1,6 @@
 ---
-import { nav, site } from '../data/site';
+import { nav, site, waLink, telLink } from '../data/site';
+import { WA_ICON } from './icons';
 const path = Astro.url.pathname;
 ---
 <header class="hdr" data-hdr>
@@ -15,7 +16,7 @@ const path = Astro.url.pathname;
         </a>
       ))}
     </nav>
-    <a href="/contact/" class="btn btn-gold hdr-cta" data-magnetic>Start a project <span class="arrow">→</span></a>
+    <a href={waLink()} target="_blank" rel="noopener" class="btn btn-gold hdr-cta" data-magnetic><Fragment set:html={WA_ICON} /> WhatsApp us</a>
     <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu" data-burger>
       <span></span><span></span>
     </button>
@@ -29,8 +30,8 @@ const path = Astro.url.pathname;
       <a href={n.href} class="menu-a" style={`--i:${i}`}><small>0{i + 1}</small>{n.label}</a>
     ))}
     <div class="menu-foot">
-      <a href={`mailto:${site.email}`}>{site.email}</a>
-      <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener">WhatsApp</a>
+      <a href={waLink()} target="_blank" rel="noopener">WhatsApp</a>
+      <a href={telLink()}>Call {site.phone}</a>
     </div>
   </nav>
 </div>

@@ -7,8 +7,8 @@ import Faq from '../components/Faq.astro';
 import { faqs } from '../data/site';
 import { breadcrumbs, faqSchema, webPage } from '../data/schema';
 
-const title = 'Website Packages & Pricing | From ₹2,500';
-const description = 'Transparent website pricing: Launch one-page site for ₹2,500, Growth 3-page website for ₹7,000, or a Custom quote for e-commerce and web apps. Pay after approval.';
+const title = 'Website Packages & Pricing | From ₹2,999';
+const description = 'Transparent website pricing: Launch one-page site for ₹2,999, Growth 3-page website for ₹7,999, or a Custom quote for e-commerce and web apps. Pay after approval.';
 const rows: [string, string | boolean, string | boolean, string | boolean][] = [
   ['Pages', '1', 'Up to 3', 'Unlimited'],
   ['Custom design', true, true, true],
@@ -40,7 +40,7 @@ const pricingFaqs = faqs.filter((f) => /cost|pay|domain|after launch/i.test(f.q)
       <h2 class="h2" data-split>Compare <span class="italic gold">side by side</span></h2>
       <div class="tbl-wrap" data-reveal>
         <table class="tbl">
-          <thead><tr><th scope="col">Feature</th><th scope="col">Launch<br /><span>₹2,500</span></th><th scope="col" class="hl">Growth<br /><span>₹7,000</span></th><th scope="col">Custom<br /><span>Quote</span></th></tr></thead>
+          <thead><tr><th scope="col">Feature</th><th scope="col">Launch<br /><span>₹2,999</span></th><th scope="col" class="hl">Growth<br /><span>₹7,999</span></th><th scope="col">Custom<br /><span>Quote</span></th></tr></thead>
           <tbody>
             {rows.map(([f, ...v]) => (
               <tr>

@@ -1,5 +1,5 @@
 ---
-import { packages, inr } from '../data/site';
+import { packages, inr, waLink } from '../data/site';
 interface Props { heading?: boolean; as?: 'h1' | 'h2' }
 const { heading = true } = Astro.props;
 ---
@@ -9,7 +9,7 @@ const { heading = true } = Astro.props;
       <div class="pk-head">
         <p class="eyebrow" data-reveal>Packages</p>
         <h2 class="h2" data-split>Honest prices. <span class="italic gold">No surprises.</span></h2>
-        <p class="lede" data-reveal>Clear, fixed pricing for most businesses, and a custom quote when you need something bigger. Every package includes a free live demo, and payment only after your approval.</p>
+        <p class="lede" data-reveal>Clear, fixed pricing for most businesses, and a custom quote when you need something bigger. Every package includes a working preview of your site, and payment only after your approval.</p>
       </div>
     )}
     <div class="pk-grid">
@@ -25,7 +25,7 @@ const { heading = true } = Astro.props;
           </div>
           <p class="pk-blurb">{p.blurb}</p>
           <ul class="pk-list">{p.features.map((f) => <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>{f}</li>)}</ul>
-          <a href={`/contact/?package=${p.id}`} class:list={['btn', p.featured ? 'btn-gold' : 'btn-ghost', 'pk-btn']} data-magnetic>{p.cta} <span class="arrow">→</span></a>
+          <a href={waLink(`Hi Elaventah, I am interested in the ${p.name} package${p.price ? ` (${inr(p.price)})` : ''}.`)} target="_blank" rel="noopener" class:list={['btn', p.featured ? 'btn-gold' : 'btn-ghost', 'pk-btn']} data-magnetic>{p.cta} <span class="arrow">→</span></a>
         </article>
       ))}
     </div>

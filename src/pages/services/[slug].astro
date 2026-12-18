@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Faq from '../../components/Faq.astro';
 import CtaBand from '../../components/CtaBand.astro';
-import { services, site, packages, inr, type Service } from '../../data/site';
+import { services, site, packages, inr, waLink, type Service } from '../../data/site';
 import { breadcrumbs, faqSchema } from '../../data/schema';
 
 export function getStaticPaths() {
@@ -29,8 +29,8 @@ const serviceLd = {
     <Fragment slot="title">{s.title.split(' ').slice(0, -1).join(' ') + ' '}<span class="italic gold">{s.title.split(' ').slice(-1)}</span></Fragment>
     <Fragment slot="lede">{s.intro}</Fragment>
     <div class="hero-ctas" data-reveal>
-      <a href="/contact/" class="btn btn-gold" data-magnetic>Get a free demo <span class="arrow">→</span></a>
-      <a href="/packages/" class="btn btn-ghost" data-magnetic>From {inr(2500)}</a>
+      <a href={waLink(`Hi Elaventah, I would like to know more about ${s.title.toLowerCase()}.`)} target="_blank" rel="noopener" class="btn btn-gold" data-magnetic>Chat on WhatsApp <span class="arrow">→</span></a>
+      <a href="/packages/" class="btn btn-ghost" data-magnetic>From {inr(2999)}</a>
     </div>
   </PageHero>
 

@@ -14,17 +14,17 @@ import Team from '../components/Team.astro';
 import { faqs, site } from '../data/site';
 import { faqSchema, webPage } from '../data/schema';
 
-const title = 'Elaventah | Website Design Company in Kerala, from ₹2,500';
-const description = 'Kerala-based web design studio building fast, premium, SEO-ready websites for growing businesses. Free live demo, packages from ₹2,500, and you pay only when you are happy.';
+const title = 'Elaventah | Website Design Company in Kerala, from ₹2,999';
+const description = 'Kerala-based web design studio building fast, premium, SEO-ready websites for growing businesses. Packages from ₹2,999, and you pay only when you are happy.';
 ---
-<Base title={title} description={description} jsonLd={[webPage(site.name, '/', description, 'WebPage'), faqSchema(faqs)]}>
+<Base title={title} description={description} preloader jsonLd={[webPage(site.name, '/', description, 'WebPage'), faqSchema(faqs)]}>
   <Hero />
+  <ProcessRail />
   <Marquee />
   <Manifesto />
   <ServicesGrid />
   <WorksStack />
   <Testimonials />
-  <ProcessRail />
   <Packages />
   <Promise />
   <Team />

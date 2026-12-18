@@ -3,7 +3,7 @@ import '../styles/global.css';
 import Seo from '../components/Seo.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { site } from '../data/site';
+import { site, waLink } from '../data/site';
 
 interface Props {
   title: string;
@@ -30,6 +30,7 @@ const { preloader = false, ...seo } = Astro.props;
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    {preloader && <link rel="preload" as="image" href="/brand/mark.png" />}
     <slot name="head" />
   </head>
   <body>
@@ -37,16 +38,35 @@ const { preloader = false, ...seo } = Astro.props;
     {preloader && (
       <div class="pre" data-preloader aria-hidden="true">
         <div class="pre-in">
-          <img src="/brand/mark-160.webp" alt="" width="96" height="96" />
+          <svg class="pre-mark" viewBox="0 0 512 512">
+            <defs>
+              <filter id="pre-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" /></filter>
+              <mask id="pre-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
+                <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+                  <path class="mr" stroke-width="22" d="M18,39 L200,41" />
+                  <path class="mr" stroke-width="46" d="M100,40 L100,366" />
+                  <path class="mr" stroke-width="20" d="M36,368 L152,368" />
+                  <path class="mr" stroke-width="36" d="M190,40 C262,40 306,74 306,128 C306,180 256,204 204,216" />
+                  <path class="mr" stroke-width="30" d="M206,216 C140,230 64,256 30,300 C16,322 12,338 14,350" />
+                  <path class="mr" stroke-width="36" d="M214,258 C262,302 326,366 380,420 C420,452 466,468 508,466" />
+                  <path class="ms" stroke-width="40" d="M422,122 C392,108 352,98 312,100 C250,102 196,118 170,150 C150,178 162,206 196,226 C236,250 300,272 362,302 C404,322 412,354 396,384 C380,410 340,426 290,432 C240,436 190,408 140,410 C118,412 104,424 90,434" />
+                </g>
+              </mask>
+            </defs>
+            <image href="/brand/mark.png" width="512" height="512" mask="url(#pre-mask)" />
+            <circle class="pre-head" r="16" fill="#cdb0ff" filter="url(#pre-glow)" />
+            <circle class="pre-head2" r="5" fill="#fff" />
+          </svg>
           <div class="pre-word">ELAVENTAH</div>
-          <div class="pre-bar"><span></span></div>
+          <div class="pre-streak"><span></span></div>
         </div>
+        <button class="pre-skip" type="button" data-skip>Skip</button>
       </div>
     )}
     <Header />
     <main id="main"><slot /></main>
     <Footer />
-    <a class="wa" href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hi Elaventah, I would like a website.')}`} target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp" data-magnetic>
+    <a class="wa" href={waLink()} target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp" data-magnetic>
       <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3z"/></svg>
     </a>
     <div class="cursor" aria-hidden="true"><div class="cursor-dot"></div><div class="cursor-ring"><span></span></div></div>
@@ -59,19 +79,54 @@ const { preloader = false, ...seo } = Astro.props;
         import { gsap } from '../scripts/motion';
         const pre = document.querySelector<HTMLElement>('[data-preloader]')!;
         const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const seen = sessionStorage.getItem('elv-intro');
-        const done = () => { pre.remove(); window.dispatchEvent(new Event('intro:done')); };
-        if (reduce || seen) {
-          gsap.to(pre, { opacity: 0, duration: 0.4, onComplete: done });
-        } else {
-          sessionStorage.setItem('elv-intro', '1');
+        let finished = false;
+        const done = () => { if (finished) return; finished = true; pre.remove(); document.documentElement.classList.remove('pre-lock'); window.dispatchEvent(new Event('intro:done')); };
+        const play = () => {
+          document.documentElement.classList.add('pre-lock');
+          const rs = pre.querySelectorAll<SVGPathElement>('.mr');
+          const snake = pre.querySelector<SVGPathElement>('.ms')!;
+          const heads = pre.querySelectorAll<SVGCircleElement>('.pre-head, .pre-head2');
+          [...rs, snake].forEach((p) => { const l = p.getTotalLength(); p.style.strokeDasharray = `${l} ${l}`; p.style.strokeDashoffset = `${l}`; });
+          const L = snake.getTotalLength();
+          const prog = { t: 0 };
+          const moveHead = () => {
+            const pt = snake.getPointAtLength(prog.t * L);
+            heads.forEach((h) => { h.setAttribute('cx', String(pt.x)); h.setAttribute('cy', String(pt.y)); });
+          };
+          moveHead();
           const tl = gsap.timeline({ onComplete: done });
-          tl.from('.pre img', { scale: 0.6, opacity: 0, duration: 1, ease: 'expo.out' })
-            .from('.pre-word', { letterSpacing: '1.2em', opacity: 0, duration: 1.1, ease: 'expo.out' }, '<0.1')
-            .to('.pre-bar span', { scaleX: 1, duration: 0.9, ease: 'power2.inOut' }, '<0.2')
-            .to('.pre-in', { y: -40, opacity: 0, duration: 0.6, ease: 'power3.in' }, '+=0.1')
-            .to(pre, { clipPath: 'inset(0 0 100% 0)', duration: 0.9, ease: 'expo.inOut' }, '-=0.2');
-          setTimeout(() => { if (document.body.contains(pre)) { tl.progress(1); } }, 5000);
+          tl.fromTo('.pre-mark', { scale: 0.92, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: 'power2.out' }, 0)
+            // 1. the R writes itself (~2s)
+            .to(rs[1], { strokeDashoffset: 0, duration: 0.7, ease: 'power2.inOut' }, 0.15)
+            .to(rs[0], { strokeDashoffset: 0, duration: 0.5, ease: 'power2.out' }, 0.4)
+            .to(rs[2], { strokeDashoffset: 0, duration: 0.4, ease: 'power2.out' }, 0.75)
+            .to(rs[3], { strokeDashoffset: 0, duration: 0.7, ease: 'power2.inOut' }, 0.8)
+            .to(rs[4], { strokeDashoffset: 0, duration: 0.6, ease: 'power2.in' }, 1.4)
+            .to(rs[5], { strokeDashoffset: 0, duration: 0.7, ease: 'power2.inOut' }, 1.5)
+            // 2. the snake slithers through the R, head first (~2s)
+            .fromTo(heads, { opacity: 0 }, { opacity: 1, duration: 0.25 }, 2.2)
+            .to(prog, { t: 1, duration: 2.1, ease: 'sine.inOut', onUpdate: () => { snake.style.strokeDashoffset = `${L * (1 - prog.t)}`; moveHead(); } }, 2.25)
+            .to(heads, { opacity: 0, scale: 2.5, transformOrigin: 'center', duration: 0.4, ease: 'power2.out' }, 4.35)
+            // 3. glint, wordmark and flare
+            .fromTo('.pre-mark', { filter: 'brightness(1)' }, { filter: 'brightness(1.8) drop-shadow(0 0 24px rgba(180,140,255,.9))', duration: 0.3, yoyo: true, repeat: 1, ease: 'power2.out' }, 4.35)
+            .fromTo('.pre-word', { letterSpacing: '1.1em', opacity: 0 }, { letterSpacing: '0.5em', opacity: 1, duration: 0.9, ease: 'expo.out' }, 4.3)
+            .fromTo('.pre-streak span', { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.8, ease: 'expo.out' }, 4.45)
+            // 4. curtain lifts
+            .to('.pre-in', { y: -30, opacity: 0, duration: 0.45, ease: 'power3.in' }, 5.4)
+            .to(pre, { clipPath: 'inset(0 0 100% 0)', duration: 0.8, ease: 'expo.inOut' }, 5.55);
+          pre.querySelector('[data-skip]')!.addEventListener('click', () => tl.progress(1));
+          setTimeout(() => { if (!finished) tl.progress(1); }, 12000);
+        };
+        if (reduce) {
+          done();
+        } else {
+          // wait until the logo artwork is loaded, so the animation is never skipped or blank
+          const img = new Image();
+          img.src = '/brand/mark.png';
+          let started = false;
+          const start = () => { if (!started) { started = true; play(); } };
+          img.decode().then(start, start);
+          setTimeout(start, 2500);
         }
       </script>
     )}
@@ -79,12 +134,16 @@ const { preloader = false, ...seo } = Astro.props;
 </html>
 
 <style>
-  .pre { position: fixed; inset: 0; z-index: 150; background: var(--bg); display: grid; place-items: center; clip-path: inset(0 0 0 0); }
-  .pre-in { display: grid; justify-items: center; gap: 1.2rem; }
-  .pre img { width: 96px; height: 96px; }
-  .pre-word { font-family: var(--brand); letter-spacing: .5em; font-size: 1.15rem; color: var(--gold-hi); padding-left: .5em; }
-  .pre-bar { width: 160px; height: 1px; background: var(--line); overflow: hidden; }
-  .pre-bar span { display: block; height: 100%; background: var(--gold); transform: scaleX(0); transform-origin: left; }
+  .pre { position: fixed; inset: 0; z-index: 150; background: radial-gradient(ellipse 60% 50% at 50% 45%, #170d26, var(--bg) 70%); display: grid; place-items: center; clip-path: inset(0 0 0 0); }
+  .pre-mark { opacity: 0; }
+  .pre-in { display: grid; justify-items: center; gap: 1.1rem; }
+  .pre-mark { width: clamp(150px, 30vw, 230px); height: auto; overflow: visible; }
+  .pre-word { font-family: var(--brand); letter-spacing: .5em; font-size: clamp(.95rem, 2.4vw, 1.25rem); color: var(--gold-hi); padding-left: .5em; opacity: 0; }
+  .pre-streak { position: relative; width: min(70vw, 420px); height: 2px; }
+  .pre-streak span { position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(196, 160, 255, .9) 30%, #fff 50%, rgba(196, 160, 255, .9) 70%, transparent); box-shadow: 0 0 14px rgba(180, 140, 255, .9); transform: scaleX(0); opacity: 0; }
+  .pre-skip { position: absolute; right: 1.5rem; bottom: 1.5rem; font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--faint); padding: .6rem 1rem; }
+  .pre-skip:hover { color: var(--ink); }
+  :global(html.pre-lock) { overflow: hidden; }
   .wa { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 50; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: #1c1228; color: var(--gold-hi); border: 1px solid var(--line); box-shadow: 0 10px 40px rgba(0,0,0,.5); transition: background-color .3s, color .3s; }
   .wa:hover { background: var(--gold); color: #0d0716; }
 </style>

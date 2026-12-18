@@ -10,7 +10,7 @@ export const site = {
   tagline: 'Websites that close the deal.',
   motto: 'Your vision. Our craft. One handshake.',
   description:
-    'Elaventah is a website design and development studio based in Kerala. We build fast, beautiful, SEO-ready websites for growing businesses, starting at ₹2,500. You only pay once you are happy with the result.',
+    'Elaventah is a website design and development studio based in Kerala. We build fast, beautiful, SEO-ready websites for growing businesses, starting at ₹2,999. You only pay once you are happy with the result.',
   // TODO: replace with your real contact details before going live
   email: 'hello@elaventah.com',
   phone: '+91 90616 64606',
@@ -22,10 +22,6 @@ export const site = {
   languages: ['Malayalam', 'English'],
   country: 'IN',
   founded: '2026',
-  socials: {
-    instagram: 'https://www.instagram.com/elaventah',
-    linkedin: 'https://www.linkedin.com/company/elaventah',
-  },
   // Optional: free key from https://web3forms.com to receive contact-form emails.
   // Leave empty and the form opens WhatsApp with the message pre-filled instead.
   web3formsKey: '',
@@ -56,7 +52,7 @@ export const packages: Pkg[] = [
   {
     id: 'launch',
     name: 'Launch',
-    price: 2500,
+    price: 2999,
     unit: 'one-time',
     pages: '1-page website',
     blurb: 'A sharp single-page site that gets your business online and makes it look trustworthy.',
@@ -75,7 +71,7 @@ export const packages: Pkg[] = [
   {
     id: 'growth',
     name: 'Growth',
-    price: 7000,
+    price: 7999,
     unit: 'one-time',
     pages: 'Up to 3 pages',
     blurb: 'A full business website with room to explain what you do, show your work and win enquiries.',
@@ -185,7 +181,7 @@ export const services: Service[] = [
     short: 'Distinctive, conversion-focused design that makes your brand look like the obvious choice.',
     metaTitle: 'Website Design Company in Kerala | Custom, Mobile-First',
     metaDescription:
-      'Custom website design that looks premium on every screen and turns visitors into enquiries. No templates. Packages from ₹2,500.',
+      'Custom website design that looks premium on every screen and turns visitors into enquiries. No templates. Packages from ₹2,999.',
     intro:
       'Your website is often the first handshake a customer has with your business. We design custom sites, never templates, that feel premium, read clearly and guide visitors toward one thing: getting in touch.',
     points: [
@@ -207,7 +203,7 @@ export const services: Service[] = [
     short: 'Modern, lightning-fast sites engineered with today’s best web technology.',
     metaTitle: 'Website Development Company in Kerala | Fast & SEO-Ready',
     metaDescription:
-      'Website development with modern frameworks like Astro and Next.js. Fast loading, secure, SEO-ready and easy to grow. Get a free demo first.',
+      'Website development with modern frameworks like Astro and Next.js. Fast loading, secure, SEO-ready and easy to grow. Pay only after approval.',
     intro:
       'We engineer websites with modern frameworks such as Astro and Next.js, not bloated page builders. The result loads in a blink, ranks better and is ready to grow with your business.',
     points: [
@@ -273,7 +269,7 @@ export const services: Service[] = [
     short: 'Single-purpose pages for launches, ads and campaigns, built to turn clicks into customers.',
     metaTitle: 'Landing Page Design in Kerala | Campaign Pages That Convert',
     metaDescription:
-      'High-converting landing pages for ads, launches and events. Fast, focused and designed to turn clicks into enquiries. From ₹2,500.',
+      'High-converting landing pages for ads, launches and events. Fast, focused and designed to turn clicks into enquiries. From ₹2,999.',
     intro:
       'When you are paying for every click, the page people land on decides your return. We build focused landing pages with one message, one action and no distractions.',
     points: [
@@ -284,7 +280,7 @@ export const services: Service[] = [
     ],
     deliverables: ['Conversion-focused copy structure', 'Lead form or WhatsApp capture', 'Ad and analytics tracking', 'A/B-ready sections'],
     faqs: [
-      { q: 'Which package fits a landing page?', a: 'Most landing pages fit the Launch package at ₹2,500.' },
+      { q: 'Which package fits a landing page?', a: 'Most landing pages fit the Launch package at ₹2,999.' },
     ],
     icon: 'M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z',
   },
@@ -380,7 +376,7 @@ export const works: Work[] = [
 ];
 
 export const faqs = [
-  { q: 'How much does a website cost?', a: 'Our Launch package for a one-page website is ₹2,500 and our Growth package for up to three pages is ₹7,000. Larger sites, online stores and custom features are quoted under the Custom package after a free consultation.' },
+  { q: 'How much does a website cost?', a: 'Our Launch package for a one-page website is ₹2,999 and our Growth package for up to three pages is ₹7,999. Larger sites, online stores and custom features are quoted under the Custom package after a free consultation.' },
   { q: 'Do I really pay only after I am happy?', a: 'Yes. We build a demo, refine it with you, and deploy it to your domain. Payment is due once you have approved the finished site.' },
   { q: 'How long does it take to build a website?', a: 'A Launch site typically takes a few days, and a Growth site around one to two weeks, depending on how quickly content and feedback come in. Custom projects get a timeline in the proposal.' },
   { q: 'Do you provide the domain and hosting?', a: 'We help you buy a domain in your own name and deploy to fast, reliable hosting. Small static sites can often be hosted for free on platforms such as Vercel, Netlify or Cloudflare.' },
@@ -404,5 +400,9 @@ export const testimonials: { quote: string; name: string; business: string; work
 export const team: { name: string; role: string; photo?: string; bio?: string }[] = [
   // { name: 'Rahul', role: 'Founder & Lead Developer', photo: '/team/rahul.webp', bio: 'Builds core banking software by day…' },
 ];
+
+export const waLink = (text = 'Hi Elaventah, I would like a website.') =>
+  `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
+export const telLink = () => `tel:${site.phone.replace(/\s/g, '')}`;
 
 export const inr = (n: number) => '₹' + n.toLocaleString('en-IN');

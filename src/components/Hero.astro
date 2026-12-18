@@ -1,9 +1,11 @@
 ---
-import { site } from '../data/site';
+import { site, waLink } from '../data/site';
+import { WA_ICON } from './icons';
 ---
 <section class="hero" data-hero>
   <canvas class="dust" data-dust aria-hidden="true"></canvas>
   <div class="halo" aria-hidden="true"></div>
+  <div class="twinkles" aria-hidden="true">{[[8,22],[18,64],[29,14],[44,8],[71,12],[83,30],[92,62],[63,80],[12,84],[54,40],[36,72],[88,86]].map(([x,y],i) => <i style={`left:${x}%;top:${y}%;--d:${(i*0.7)%5}s;--s:${0.6+(i%3)*0.3}`}></i>)}</div>
 
   <div class="wrap hero-top">
     <h1 class="h1">
@@ -13,80 +15,93 @@ import { site } from '../data/site';
   </div>
 
   <div class="shake" aria-hidden="true">
-    <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet" class="hs" data-hs>
+    <div class="streak" data-streak><span></span></div>
+    <svg viewBox="-20 150 840 250" preserveAspectRatio="xMidYMid meet" class="hs" data-hs>
       <defs>
-        <linearGradient id="hsg" x1="0" x2="800" y1="0" y2="0" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stop-color="#2e1656" stop-opacity="0" />
-          <stop offset=".22" stop-color="#5a2fa0" />
-          <stop offset=".5" stop-color="#e6d4ff" />
-          <stop offset=".78" stop-color="#5a2fa0" />
-          <stop offset="1" stop-color="#2e1656" stop-opacity="0" />
-        </linearGradient>
-        <linearGradient id="shine" x1="-300" x2="-100" y1="0" y2="0" gradientUnits="userSpaceOnUse" data-shine>
-          <stop offset="0" stop-color="#fff" stop-opacity="0" />
-          <stop offset=".5" stop-color="#f6efff" stop-opacity=".95" />
-          <stop offset="1" stop-color="#fff" stop-opacity="0" />
-        </linearGradient>
-        <filter id="glow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="5" /></filter>
-        <radialGradient id="clasp" cx="380" cy="270" r="160" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stop-color="#dcc4ff" stop-opacity=".35" />
-          <stop offset="1" stop-color="#dcc4ff" stop-opacity="0" />
-        </radialGradient>
+  <linearGradient id="hs-skin" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#c9a6ff"/><stop offset=".35" stop-color="#8a55e6"/><stop offset=".75" stop-color="#4a2491"/><stop offset="1" stop-color="#26114d"/>
+  </linearGradient>
+  <linearGradient id="hs-skinR" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#e0ccff"/><stop offset=".3" stop-color="#9d6bf2"/><stop offset=".7" stop-color="#5a2fa8"/><stop offset="1" stop-color="#2a1352"/>
+  </linearGradient>
+  <linearGradient id="hs-finger" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#d4b8ff"/><stop offset=".45" stop-color="#8f5cec"/><stop offset="1" stop-color="#3a1a78"/>
+  </linearGradient>
+  <linearGradient id="hs-sleeve" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#2a1d40"/><stop offset=".5" stop-color="#140d22"/><stop offset="1" stop-color="#0b0713"/>
+  </linearGradient>
+  <linearGradient id="hs-cuff" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#efe6ff"/><stop offset=".6" stop-color="#a995cc"/><stop offset="1" stop-color="#5d4c80"/>
+  </linearGradient>
+  <linearGradient id="hs-tipshade" x1="0" x2="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#140828" stop-opacity=".55"/><stop offset=".35" stop-color="#140828" stop-opacity="0"/></linearGradient>
+  <filter id="hs-fs" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#05020c" flood-opacity=".7"/></filter>
+  <linearGradient id="hs-nail" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#c7a8ff"/></linearGradient>
+
+        <linearGradient id="hs-shine" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <radialGradient id="hs-clasp" cx="380" cy="275" r="190" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#c9a6ff" stop-opacity=".45"/><stop offset="1" stop-color="#c9a6ff" stop-opacity="0"/></radialGradient>
+        <mask id="hs-mask" maskUnits="userSpaceOnUse" x="-40" y="140" width="880" height="280"><g filter="url(#hs-white)"><use href="#hs-L1"/><use href="#hs-R"/><use href="#hs-L2"/></g></mask>
+        <filter id="hs-white"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0"/></filter>
       </defs>
-      <circle cx="380" cy="270" r="160" fill="url(#clasp)" class="clasp-glow" />
-      <g class="hand-l" data-hand="l">
-        <g class="glowlayer" filter="url(#glow)" opacity=".55" fill="none" stroke="url(#hsg)" stroke-width="3" stroke-linecap="round">
-          <use href="#hl" />
-        </g>
-        <g fill="none" stroke="url(#hsg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><g id="hl">
-          <path d="M10,243 C80,239 140,234 200,230" />
-          <path d="M10,352 C80,352 140,350 206,348" />
-          <path d="M200,222 C204,262 208,310 212,356" />
-          <path d="M178,226 C182,266 185,310 188,352" />
-          <path d="M212,232 C240,222 268,214 296,210 C330,196 380,186 428,190 C452,192 460,206 448,215 C432,226 392,228 352,233" />
-          <path d="M214,346 C250,350 284,346 312,336" />
-          <path d="M262,262 C268,286 268,310 262,330" opacity=".35" />
-        </g></g>
+      <ellipse cx="380" cy="275" rx="260" ry="150" fill="url(#hs-clasp)" class="clasp-glow"/>
+      <g stroke-linejoin="round" stroke-linecap="round">
+        <g id="hs-L1" class="hand-l">  <path d="M-420,236 L170,200 C178,250 182,320 186,378 L-420,400 Z" fill="url(#hs-sleeve)" stroke="#6c48b0" stroke-width="1.2"/>
+  <path d="M170,200 L204,206 C210,255 214,320 216,368 L186,378 C182,320 178,250 170,200Z" fill="url(#hs-cuff)" stroke="#d9c6ff" stroke-width="1"/>
+  <circle cx="192" cy="300" r="3.2" fill="#2a1d40"/>
+  <path d="M204,214 C236,206 262,204 292,206 C330,210 380,220 420,232 L380,330 C352,352 300,362 262,360 C240,359 226,362 214,362 C210,320 208,260 204,214Z" fill="url(#hs-skin)" stroke="#caa9ff" stroke-width="1"/>
+  <path d="M378,332 C410,338 450,342 486,340 C500,339 506,350 494,356 C462,366 420,364 380,356Z" fill="url(#hs-finger)" stroke="#caa9ff" stroke-width=".9"/>
+  <path d="M486,340 C500,339 506,350 494,356" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1"/></g>
+        <g id="hs-R" class="hand-r">  <path d="M1220,176 L626,190 C620,240 616,290 612,336 L1220,350 Z" fill="url(#hs-sleeve)" stroke="#6c48b0" stroke-width="1.2"/>
+  <path d="M626,190 L592,196 C588,245 586,290 584,330 L612,336 C616,290 620,240 626,190Z" fill="url(#hs-cuff)" stroke="#d9c6ff" stroke-width="1"/>
+  <circle cx="602" cy="262" r="3.2" fill="#2a1d40"/>
+<g stroke="#e2cfff" stroke-width=".9" filter="url(#hs-fs)">
+<path d="M454,316 C410,313 360,315 336,320 C318,323 312,337 328,343 C358,347 410,343 454,341Z" fill="url(#hs-finger)"/>
+<path d="M454,316 C410,313 360,315 336,320 C318,323 312,337 328,343 C358,347 410,343 454,341Z" fill="url(#hs-tipshade)" stroke="none"/>
+<path d="M446,319 C410,317 362,318 340,323" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.4"/>
+<path d="M388,319 C382,326.0 382,333.5 388,343" fill="none" stroke="#2a1352" stroke-opacity=".5" stroke-width="1.1"/>
+<path d="M436,318 C430,326.0 430,333.5 436,342" fill="none" stroke="#2a1352" stroke-opacity=".45" stroke-width="1.1"/>
+<ellipse cx="456" cy="324.75" rx="7" ry="4" fill="#fff" fill-opacity=".35"/>
+<path d="M454,290 C410,287 360,289 318,294 C300,297 294,313 310,319 C340,323 410,319 454,317Z" fill="url(#hs-finger)"/>
+<path d="M454,290 C410,287 360,289 318,294 C300,297 294,313 310,319 C340,323 410,319 454,317Z" fill="url(#hs-tipshade)" stroke="none"/>
+<path d="M446,293 C410,291 362,292 322,297" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.4"/>
+<path d="M370,293 C364,300.8 364,308.9 370,319" fill="none" stroke="#2a1352" stroke-opacity=".5" stroke-width="1.1"/>
+<path d="M418,292 C412,300.8 412,308.9 418,318" fill="none" stroke="#2a1352" stroke-opacity=".45" stroke-width="1.1"/>
+<ellipse cx="456" cy="299.45" rx="7" ry="4" fill="#fff" fill-opacity=".35"/>
+<path d="M454,262 C410,259 360,261 310,266 C292,269 286,287 302,293 C332,297 410,293 454,291Z" fill="url(#hs-finger)"/>
+<path d="M454,262 C410,259 360,261 310,266 C292,269 286,287 302,293 C332,297 410,293 454,291Z" fill="url(#hs-tipshade)" stroke="none"/>
+<path d="M446,265 C410,263 362,264 314,269" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.4"/>
+<path d="M362,265 C356,273.6 356,282.3 362,293" fill="none" stroke="#2a1352" stroke-opacity=".5" stroke-width="1.1"/>
+<path d="M410,264 C404,273.6 404,282.3 410,292" fill="none" stroke="#2a1352" stroke-opacity=".45" stroke-width="1.1"/>
+<ellipse cx="456" cy="272.15" rx="7" ry="4" fill="#fff" fill-opacity=".35"/>
+<path d="M454,233 C410,230 360,232 318,237 C300,240 294,259 310,265 C340,269 410,265 454,263Z" fill="url(#hs-finger)"/>
+<path d="M454,233 C410,230 360,232 318,237 C300,240 294,259 310,265 C340,269 410,265 454,263Z" fill="url(#hs-tipshade)" stroke="none"/>
+<path d="M446,236 C410,234 362,235 322,240" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.4"/>
+<path d="M370,236 C364,245.0 364,254.0 370,265" fill="none" stroke="#2a1352" stroke-opacity=".5" stroke-width="1.1"/>
+<path d="M418,235 C412,245.0 412,254.0 418,264" fill="none" stroke="#2a1352" stroke-opacity=".45" stroke-width="1.1"/>
+<ellipse cx="456" cy="243.5" rx="7" ry="4" fill="#fff" fill-opacity=".35"/>
+</g>
+  <path d="M592,200 C560,200 524,203 490,208 C468,212 454,220 452,233 Q439,247 452,262 Q440,276 452,291 Q441,304 452,318 Q443,330 454,344 C480,346 520,342 552,337 C566,335 576,333 586,330 C588,290 590,240 592,200Z" fill="url(#hs-skinR)" stroke="#e2cfff" stroke-width="1"/>
+  <path d="M570,214 C530,222 490,226 448,232" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2"/>
+  <path d="M572,250 C536,254 500,256 446,262" fill="none" stroke="#1d0d3d" stroke-opacity=".35" stroke-width="1.6"/>
+  <path d="M574,284 C540,288 500,290 446,292" fill="none" stroke="#1d0d3d" stroke-opacity=".3" stroke-width="1.6"/>
+  <g fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1.2"><path d="M447,240 Q444,247 447,254"/><path d="M447,269 Q445,276 447,283"/><path d="M447,298 Q445,304 447,311"/></g></g>
+        <g id="hs-L2" class="hand-l">  <path d="M268,214 C300,196 350,184 400,180 C430,178 456,180 470,190 C480,198 476,210 462,214 C440,220 400,222 372,228 C340,234 310,238 286,236Z" fill="url(#hs-skinR)" stroke="#e2cfff" stroke-width="1"/>
+  <path d="M440,186 C454,184 468,188 471,194 C473,200 466,206 456,207 C446,208 440,202 439,196Z" fill="url(#hs-nail)" opacity=".85"/>
+  <path d="M300,200 C340,188 390,182 430,182" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.6"/>
+  <path d="M400,222 C404,214 404,206 400,198" fill="none" stroke="#2a1352" stroke-opacity=".5" stroke-width="1.2"/></g>
       </g>
-      <g class="hand-r" data-hand="r">
-        <g class="glowlayer" filter="url(#glow)" opacity=".55" fill="none" stroke="url(#hsg)" stroke-width="3" stroke-linecap="round">
-          <use href="#hr" />
-        </g>
-        <g fill="none" stroke="url(#hsg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><g id="hr">
-          <path d="M790,200 C720,200 660,202 596,206" />
-          <path d="M790,314 C720,314 660,312 600,312" />
-          <path d="M596,198 C598,238 600,280 602,320" />
-          <path d="M620,198 C622,238 624,280 626,318" />
-          <path d="M594,210 C552,212 506,210 458,212" />
-          <path d="M410,232 C380,232 330,232 310,236 C292,240 290,258 306,262 C330,264 380,262 412,262" />
-          <path d="M306,262 C288,266 288,284 304,288 C330,290 380,288 414,288" />
-          <path d="M304,288 C290,292 290,308 306,312 C330,314 378,312 412,312" />
-          <path d="M306,312 C296,316 298,330 312,334 C340,338 380,336 410,336" />
-          <path d="M600,310 C540,318 480,334 410,338" />
-          <path d="M432,222 C424,258 424,300 414,338" />
-          <path d="M470,224 C500,232 540,232 572,226" opacity=".45" />
-        </g></g>
-      </g>
-      <g class="shine" fill="none" stroke="url(#shine)" stroke-width="2.6" stroke-linecap="round" style="mix-blend-mode:screen">
-        <use href="#hl" class="shine-l" />
-        <use href="#hr" class="shine-r" />
-      </g>
-      <g class="spark" transform="translate(372 226)">
-        <path d="M0,-22 L3,-3 L22,0 L3,3 L0,22 L-3,3 L-22,0 L-3,-3 Z" fill="#f3eaff" />
-        <circle r="3" fill="#fff" />
-      </g>
+      <g mask="url(#hs-mask)" style="mix-blend-mode:screen"><rect class="shine-band" x="-260" y="140" width="180" height="280" fill="url(#hs-shine)" opacity=".55" transform="skewX(-20)"/></g>
+      <g class="spark" transform="translate(396 214)"><path d="M0,-26 L3,-3 L26,0 L3,3 L0,26 L-3,3 L-26,0 L-3,-3 Z" fill="#f6efff"/><circle r="3.5" fill="#fff"/></g>
     </svg>
   </div>
 
   <div class="wrap hero-bottom">
     <p class="motto" data-hero-fade><span class="italic">{site.motto}</span></p>
-    <p class="lede" data-hero-fade>We design and build fast, beautiful, search-ready websites for ambitious businesses. See a live demo first, and pay only when you are happy.</p>
     <div class="ctas" data-hero-fade>
-      <a href="/contact/" class="btn btn-gold" data-magnetic>Get your free demo <span class="arrow">→</span></a>
-      <a href="/packages/" class="btn btn-ghost" data-magnetic>Packages from ₹2,500</a>
+      <a href={waLink()} target="_blank" rel="noopener" class="btn btn-gold" data-magnetic><Fragment set:html={WA_ICON} /> Chat on WhatsApp</a>
+      <a href="/packages/" class="btn btn-ghost" data-magnetic>Packages from ₹2,999</a>
     </div>
     <ul class="chips" data-hero-fade>
-      <li><span>✦</span> Free live demo</li>
+      <li><span>✦</span> Mobile-first design</li>
       <li><span>✦</span> Pay after approval</li>
       <li><span>✦</span> SEO built in</li>
       <li><span>✦</span> Malayalam &amp; English support</li>
@@ -96,51 +111,63 @@ import { site } from '../data/site';
 </section>
 
 <style>
-  .hero { position: relative; min-height: 100svh; padding-top: clamp(6.5rem, 12vh, 9rem); padding-bottom: 3rem; display: flex; flex-direction: column; overflow: hidden; isolation: isolate; }
+  .hero { position: relative; min-height: 100svh; padding-top: clamp(6rem, 11vh, 8.5rem); padding-bottom: 2.5rem; display: flex; flex-direction: column; justify-content: center; overflow: hidden; isolation: isolate; }
   .dust { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
-  .halo { position: absolute; left: 50%; top: 52%; width: min(1100px, 120vw); aspect-ratio: 1.6; transform: translate(-50%, -50%); background: radial-gradient(ellipse at center, rgba(164, 107, 255,.13), transparent 62%); z-index: -2; pointer-events: none; }
+  .halo { position: absolute; left: 50%; top: 55%; width: min(1100px, 120vw); aspect-ratio: 1.6; transform: translate(-50%, -50%); background: radial-gradient(ellipse at center, rgba(164, 107, 255, .14), transparent 62%); z-index: -2; pointer-events: none; }
+  .twinkles i { position: absolute; width: 18px; height: 18px; transform: scale(var(--s)); opacity: 0; animation: tw 5s var(--d) ease-in-out infinite; z-index: -1; }
+  .twinkles i::before, .twinkles i::after { content: ''; position: absolute; left: 50%; top: 50%; background: #f3eaff; border-radius: 2px; transform: translate(-50%, -50%); box-shadow: 0 0 8px #b48cff; }
+  .twinkles i::before { width: 1px; height: 16px; background: linear-gradient(transparent, #f3eaff, transparent); }
+  .twinkles i::after { width: 16px; height: 1px; background: linear-gradient(90deg, transparent, #f3eaff, transparent); }
+  @keyframes tw { 0%, 70%, 100% { opacity: 0; transform: scale(calc(var(--s) * .3)) rotate(0); } 82% { opacity: .85; transform: scale(var(--s)); } }
   .hero-top { text-align: center; position: relative; z-index: 2; }
-  .h1 { display: grid; justify-items: center; gap: 1.4rem; }
+  .h1 { display: grid; justify-items: center; gap: 1.2rem; }
   .kicker { font-family: var(--sans); line-height: 1.2; }
-  .big { font-size: clamp(3rem, 7.6vw, 7.5rem); line-height: .98; max-width: 13ch; display: block; letter-spacing: -0.015em; }
-  .shake { position: relative; width: 100vw; margin-inline: calc(50% - 50vw); margin-block: clamp(-3rem, -4vw, -1rem) clamp(-4rem, -5vw, -1rem); pointer-events: none; }
-  .hs { width: 100%; height: auto; max-height: 42vh; overflow: visible; }
+  .big { font-size: clamp(2.9rem, 7vw, 7rem); line-height: .98; max-width: 13ch; display: block; letter-spacing: -0.015em; }
+  .shake { position: relative; width: 100vw; margin-inline: calc(50% - 50vw); margin-block: clamp(1rem, 3vh, 2.5rem); pointer-events: none; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18%, #000 82%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 18%, #000 82%, transparent 100%); }
+  .hs { display: block; width: min(100%, 1100px); height: auto; max-height: 32vh; margin-inline: auto; overflow: visible; }
   .clasp-glow { opacity: 0; }
   .spark { opacity: 0; transform-box: fill-box; transform-origin: center; }
-  .hero-bottom { text-align: center; display: grid; justify-items: center; gap: 1.4rem; position: relative; z-index: 2; }
-  .motto { font-family: var(--serif); font-size: clamp(1.4rem, 2.6vw, 2.1rem); color: var(--gold-hi); }
-  .hero-bottom .lede { max-width: 54ch; }
-  .ctas { display: flex; gap: .9rem; flex-wrap: wrap; justify-content: center; margin-top: .4rem; }
-  .chips { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.6rem; padding: 0; margin: .8rem 0 0; font-size: .82rem; color: var(--muted); letter-spacing: .04em; }
+  .streak { position: absolute; left: 0; right: 0; top: 50%; height: 2px; pointer-events: none; }
+  .streak span { position: absolute; left: 6%; right: 6%; top: 0; height: 1.5px; background: linear-gradient(90deg, transparent, rgba(196, 160, 255, .9) 30%, #fff 50%, rgba(196, 160, 255, .9) 70%, transparent); box-shadow: 0 0 12px rgba(180, 140, 255, .9); transform: scaleX(0); opacity: 0; }
+  .hero-bottom { text-align: center; display: grid; justify-items: center; gap: 1.2rem; position: relative; z-index: 2; }
+  .motto { font-family: var(--serif); font-size: clamp(1.3rem, 2.4vw, 2rem); color: var(--gold-hi); }
+  .ctas { display: flex; gap: .8rem; flex-wrap: wrap; justify-content: center; }
+  .ctas :global(svg) { width: 18px; height: 18px; }
+  .chips { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.6rem; padding: 0; margin: .4rem 0 0; font-size: .82rem; color: var(--muted); letter-spacing: .04em; }
   .chips span { color: var(--gold); margin-right: .35rem; font-size: .7rem; }
-  .scroll-cue { position: absolute; left: 50%; bottom: 1.5rem; width: 1px; height: 52px; background: var(--line); transform: translateX(-50%); overflow: hidden; }
-  .scroll-cue span { position: absolute; inset: 0; background: var(--gold); animation: cue 2.2s var(--ease) infinite; }
-  @keyframes cue { 0% { transform: translateY(-100%); } 60%,100% { transform: translateY(100%); } }
-  :global(.js) [data-hero-fade] { opacity: 0; transform: translateY(20px); }
+  :global(.js) [data-hero-fade] { opacity: 0; transform: translateY(16px); }
   @media (max-width: 700px) {
-    .hs { max-height: none; max-width: none; width: 150%; margin-left: -25%; }
+    .hero { min-height: 0; padding-top: 5.75rem; padding-bottom: 2.5rem; }
+    .kicker { font-size: .66rem; letter-spacing: .22em; }
     .kicker::before { display: none; }
-    .shake { margin-block: -3.5rem -3rem; }
-    .scroll-cue { display: none; }
+    .big { font-size: clamp(2.5rem, 11vw, 3.2rem); }
+    .shake { margin-block: .75rem .5rem; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 8%, #000 92%, transparent 100%); }
+    .hs { width: 150%; max-width: none; max-height: none; margin-left: -25%; }
+    .motto { font-size: 1.2rem; }
+    .ctas { flex-direction: column; width: 100%; max-width: 340px; gap: .65rem; }
+    .ctas .btn { width: 100%; --h: 3.2rem; }
+    .chips { display: none; }
   }
-  @media (prefers-reduced-motion: reduce) { :global(.js) [data-hero-fade] { opacity: 1; transform: none; } }
+  @media (max-height: 720px) and (min-width: 701px) { .hs { max-height: 26vh; } .big { font-size: clamp(2.8rem, 6vw, 5.5rem); } }
+  @media (prefers-reduced-motion: reduce) { :global(.js) [data-hero-fade] { opacity: 1; transform: none; } .twinkles { display: none; } }
 </style>
 
 <script>
   import { gsap, ScrollTrigger, reduce } from '../scripts/motion';
 
-  /* ── Gold dust ───────────────────────────────── */
+  /* ── Violet dust ─────────────────────────────── */
   const canvas = document.querySelector<HTMLCanvasElement>('[data-dust]')!;
   const ctx = canvas.getContext('2d')!;
   const hero = document.querySelector<HTMLElement>('[data-hero]')!;
-  let W = 0, H = 0, dpr = Math.min(devicePixelRatio || 1, 2);
+  let W = 0, H = 0;
+  const dpr = Math.min(devicePixelRatio || 1, 2);
   type P = { x: number; y: number; vx: number; vy: number; r: number; a: number; life: number; burst?: boolean };
   let ps: P[] = [];
   const mouse = { x: -9999, y: -9999 };
   const resize = () => {
     W = hero.clientWidth; H = hero.clientHeight;
     canvas.width = W * dpr; canvas.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = Math.min(140, Math.round((W * H) / 11000));
+    const n = Math.min(130, Math.round((W * H) / 12000));
     ps = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - 0.5) * 0.15, vy: -0.08 - Math.random() * 0.25, r: Math.random() * 1.6 + 0.3, a: Math.random() * 0.6 + 0.15, life: 1 }));
   };
   resize();
@@ -162,7 +189,7 @@ import { site } from '../data/site';
       const a = p.a * p.life;
       ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
       ctx.fillStyle = `rgba(220, 196, 255, ${a})`; ctx.fill();
-      if (p.r > 1.4) { ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 3.5, 0, Math.PI * 2); ctx.fillStyle = `rgba(164, 107, 255, ${a * 0.08})`; ctx.fill(); }
+      if (p.r > 1.4) { ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 3.5, 0, Math.PI * 2); ctx.fillStyle = `rgba(164, 107, 255, ${a * 0.1})`; ctx.fill(); }
     }
   };
   if (!reduce) gsap.ticker.add(tick); else tick();
@@ -171,51 +198,43 @@ import { site } from '../data/site';
     const spark = document.querySelector<SVGGElement>('.spark')!;
     const sr = spark.getBoundingClientRect(), hr = hero.getBoundingClientRect();
     const cx = sr.left + sr.width / 2 - hr.left, cy = sr.top + sr.height / 2 - hr.top;
-    for (let i = 0; i < 70; i++) {
-      const ang = Math.random() * Math.PI * 2, sp = Math.random() * 3.2 + 0.6;
-      ps.push({ x: cx, y: cy, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp - 0.4, r: Math.random() * 1.8 + 0.4, a: 0.9, life: 1, burst: true });
+    for (let i = 0; i < 80; i++) {
+      const ang = Math.random() * Math.PI * 2, sp = Math.random() * 3.4 + 0.6;
+      ps.push({ x: cx, y: cy, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp - 0.4, r: Math.random() * 1.8 + 0.4, a: 0.95, life: 1, burst: true });
     }
   };
 
   /* ── Handshake ───────────────────────────────── */
-  const paths = [...document.querySelectorAll<SVGPathElement>('#hl path, #hr path')];
-  const fades = document.querySelectorAll('[data-hero-fade]');
-  const shine = document.querySelector('[data-shine]')!;
-
+  const fades = [...document.querySelectorAll('[data-hero-fade]')];
   if (reduce) {
     gsap.set(fades, { opacity: 1, y: 0 });
     gsap.set('.clasp-glow', { opacity: 1 });
   } else {
-    paths.forEach((p) => { const L = p.getTotalLength(); p.style.strokeDasharray = `${L}`; p.style.strokeDashoffset = `${L}`; });
-    gsap.set('.glowlayer', { opacity: 0 });
-    gsap.set('[data-hand="l"]', { x: -90 });
-    gsap.set('[data-hand="r"]', { x: 90 });
-    gsap.set('.shine', { opacity: 0 });
-
+    gsap.set('.hand-l', { x: -170, opacity: 0, rotation: -5, svgOrigin: '200 290' });
+    gsap.set('.hand-r', { x: 170, opacity: 0, rotation: 5, svgOrigin: '600 260' });
     const intro = () => {
       const tl = gsap.timeline({ delay: 0.05 });
-      tl.to('.kicker', { opacity: 1, y: 0, duration: 1, ease: 'expo.out' }, 0)
-        .to(paths, { strokeDashoffset: 0, duration: 1.7, ease: 'power2.inOut', stagger: 0.03 }, 0.1)
-        .to('[data-hand]', { x: 0, duration: 1.9, ease: 'expo.out' }, 0.1)
-        .to('.glowlayer', { opacity: 0.55, duration: 1 }, 1.2)
-        .to('.clasp-glow', { opacity: 1, duration: 0.6, ease: 'power2.out' }, 1.7)
-        .fromTo('.spark', { opacity: 0, scale: 0, rotate: -45 }, { opacity: 1, scale: 1.2, rotate: 45, duration: 0.5, ease: 'back.out(3)', onStart: burst }, 1.75)
-        .to('.spark', { opacity: 0, scale: 0.4, duration: 0.8, ease: 'power2.in' }, 2.35)
-        .to('.shine', { opacity: 1, duration: 0.01 }, 1.8)
-        .fromTo(shine, { attr: { x1: -300, x2: -100 } }, { attr: { x1: 900, x2: 1100 }, duration: 1.6, ease: 'power2.inOut' }, 1.8)
-        .to([...fades].slice(1), { opacity: 1, y: 0, duration: 1.1, ease: 'expo.out', stagger: 0.07 }, 0.25);
-      // idle shimmer + gentle breathing
+      tl.to(fades, { opacity: 1, y: 0, duration: 0.9, ease: 'expo.out', stagger: 0.06 }, 0)
+        .to('.hand-l, .hand-r', { x: 0, opacity: 1, rotation: 0, duration: 1.5, ease: 'expo.out' }, 0.1)
+        // the "pump" of a real handshake
+        .to('.hand-l, .hand-r', { y: -9, duration: 0.22, ease: 'sine.inOut', yoyo: true, repeat: 3 }, 1.25)
+        .to('.clasp-glow', { opacity: 1, duration: 0.6, ease: 'power2.out' }, 1.3)
+        .fromTo('.spark', { opacity: 0, scale: 0, rotation: -45 }, { opacity: 1, scale: 1.25, rotation: 45, duration: 0.5, ease: 'back.out(3)', onStart: burst }, 1.35)
+        .to('.spark', { opacity: 0, scale: 0.4, duration: 0.8, ease: 'power2.in' }, 1.95)
+        .fromTo('[data-streak] span', { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.9, ease: 'expo.out' }, 1.35)
+        .to('[data-streak] span', { opacity: 0.35, duration: 1.2, ease: 'power2.out' }, 2.3)
+        .fromTo('.shine-band', { x: -260 }, { x: 1100, duration: 1.5, ease: 'power2.inOut' }, 1.5);
       tl.add(() => {
-        gsap.to(shine, { attr: { x1: 900, x2: 1100 }, startAt: { attr: { x1: -300, x2: -100 } }, duration: 2.4, ease: 'power2.inOut', repeat: -1, repeatDelay: 3.5 });
-        gsap.to('.hs', { y: -8, duration: 3.2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
-        gsap.to('.clasp-glow', { opacity: 0.55, duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+        gsap.fromTo('.shine-band', { x: -260 }, { x: 1100, duration: 2, ease: 'power2.inOut', repeat: -1, repeatDelay: 4 });
+        gsap.to('.hs', { y: -6, duration: 3.2, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+        gsap.to('.clasp-glow', { opacity: 0.6, duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+        gsap.to('[data-streak] span', { opacity: 0.7, duration: 2.6, ease: 'sine.inOut', yoyo: true, repeat: -1 });
       });
     };
     window.addEventListener('intro:done', intro, { once: true });
 
-    // scroll: hands hold, scale up and fade softly
-    gsap.to('.shake', { scale: 1.12, opacity: 0.25, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
-    gsap.to('.hero-top', { yPercent: -30, opacity: 0, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: '70% top', scrub: true } });
+    gsap.to('.shake', { scale: 1.1, opacity: 0.3, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.to('.hero-top', { yPercent: -25, opacity: 0, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: '70% top', scrub: true } });
   }
   ScrollTrigger.refresh();
 </script>

@@ -1,11 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import { site, packages } from '../data/site';
+import { site, waLink, telLink } from '../data/site';
+import { WA_ICON, CALL_ICON } from '../components/icons';
 import { breadcrumbs, webPage } from '../data/schema';
 
-const title = 'Contact Elaventah | Get a Free Website Demo';
-const description = 'Tell us about your business and get a free live demo of your new website. Reach Elaventah on WhatsApp, email or phone. Replies within one working day.';
+const title = 'Contact Elaventah | Web Design Studio in Kerala';
+const description = 'Talk to Elaventah on WhatsApp or call us. Kerala-based web design studio, websites from ₹2,999. We reply within one working day, in Malayalam or English.';
 const contactLd = {
   ...webPage(title, '/contact/', description, 'ContactPage'),
   mainEntity: { '@id': `${site.url}/#organization` },
@@ -14,121 +15,57 @@ const contactLd = {
 <Base title={title} description={description} jsonLd={[contactLd, breadcrumbs([{ name: 'Contact', path: '/contact/' }])]}>
   <PageHero eyebrow="Contact" crumbs={[{ name: 'Contact', href: '/contact/' }]}>
     <Fragment slot="title">Let’s <span class="italic gold">shake hands.</span></Fragment>
-    <Fragment slot="lede">Share a few details and we will get back within one working day with ideas, and a free live demo of your website.</Fragment>
+    <Fragment slot="lede">Tell us about your business on WhatsApp or give us a call. We reply within one working day, in Malayalam or English.</Fragment>
   </PageHero>
 
   <section class="wrap ct">
-    <form class="form" data-form data-key={site.web3formsKey} data-wa={site.whatsapp} data-email={site.email} novalidate>
-      <input type="hidden" name="subject" value="New website enquiry from elaventah.com" />
-      <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" />
-      <div class="f-row">
-        <label class="f"><span>Your name *</span><input name="name" required autocomplete="name" placeholder="Jane Doe" /></label>
-        <label class="f"><span>Business name</span><input name="business" autocomplete="organization" placeholder="Acme Studio" /></label>
-      </div>
-      <div class="f-row">
-        <label class="f"><span>Email *</span><input name="email" type="email" required autocomplete="email" placeholder="you@company.com" /></label>
-        <label class="f"><span>Phone / WhatsApp</span><input name="phone" type="tel" autocomplete="tel" placeholder="+91 …" /></label>
-      </div>
-      <fieldset class="f pk-pick">
-        <legend>Interested in</legend>
-        <div class="pills">
-          {packages.map((p, i) => (
-            <label class="pill"><input type="radio" name="package" value={p.name} checked={i === 1} data-id={p.id} /><span>{p.name}{p.price ? ` · ₹${p.price.toLocaleString('en-IN')}` : ''}</span></label>
-          ))}
-          <label class="pill"><input type="radio" name="package" value="Not sure yet" /><span>Not sure yet</span></label>
-        </div>
-      </fieldset>
-      <label class="f"><span>Tell us about your project *</span><textarea name="message" rows="5" required placeholder="What does your business do, and what should the website achieve?"></textarea></label>
-      <div class="f-foot">
-        <button type="submit" class="btn btn-gold" data-magnetic>Send enquiry <span class="arrow">→</span></button>
-        <p class="f-status" role="status" aria-live="polite" data-status></p>
-      </div>
-    </form>
-
-    <aside class="ct-side">
-      <a class="ct-card" href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener" data-reveal>
-        <span class="ct-k">WhatsApp</span><span class="ct-v">Chat with us now</span><span class="arrow">↗</span>
-      </a>
-      <a class="ct-card" href={`mailto:${site.email}`} data-reveal>
-        <span class="ct-k">Email</span><span class="ct-v">{site.email}</span><span class="arrow">↗</span>
-      </a>
-      <a class="ct-card" href={`tel:${site.phone.replace(/\s/g, '')}`} data-reveal>
-        <span class="ct-k">Phone</span><span class="ct-v">{site.phone}</span><span class="arrow">↗</span>
-      </a>
-      <div class="ct-card ct-loc" data-reveal>
-        <span class="ct-k">Studio</span><span class="ct-v">{site.city ? `${site.city}, ` : ''}Kerala, India</span>
-        <span class="ct-lang">We speak Malayalam &amp; English</span>
-      </div>
-      <div class="ct-note" data-reveal>
+    <a class="big-card wa-card" href={waLink()} target="_blank" rel="noopener" data-reveal data-spot>
+      <span class="bc-ic"><Fragment set:html={WA_ICON} /></span>
+      <span class="bc-k">WhatsApp</span>
+      <span class="bc-v">Chat with us</span>
+      <span class="bc-s">{site.phone}</span>
+      <span class="bc-go">Open WhatsApp <span class="arrow">→</span></span>
+    </a>
+    <a class="big-card" href={telLink()} data-reveal data-spot>
+      <span class="bc-ic"><Fragment set:html={CALL_ICON} /></span>
+      <span class="bc-k">Phone</span>
+      <span class="bc-v">Call us</span>
+      <span class="bc-s">{site.phone}</span>
+      <span class="bc-go">Call now <span class="arrow">→</span></span>
+    </a>
+    <div class="ct-info" data-reveal>
+      <div>
         <h2 class="h3">What happens next?</h2>
         <ol>
           <li>We reply within one working day.</li>
-          <li>A short call to understand your goals.</li>
-          <li>You receive a free live demo link.</li>
+          <li>A short chat or call to understand your business.</li>
+          <li>We design and build, and share a preview link.</li>
+          <li>You approve, we launch, and then you pay.</li>
         </ol>
       </div>
-    </aside>
+      <div class="ct-loc">
+        <span class="bc-k">Studio</span>
+        <p>{site.city ? `${site.city}, ` : ''}Kerala, India</p>
+        <p class="muted">We speak Malayalam &amp; English</p>
+      </div>
+    </div>
   </section>
 </Base>
 <style>
-  .ct { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(2rem, 5vw, 5rem); padding-bottom: 6rem; align-items: start; }
-  .form { display: grid; gap: 1.5rem; padding: clamp(1.5rem, 4vw, 3rem); border-radius: 28px; border: 1px solid var(--line-2); background: var(--bg-2); }
-  .f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
-  .f { display: grid; gap: .55rem; border: 0; padding: 0; margin: 0; min-width: 0; }
-  .f > span, .f legend { font-size: .75rem; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); padding: 0; margin-bottom: .55rem; }
-  input:not([type=radio]):not([type=checkbox]), textarea { width: 100%; font: inherit; color: var(--ink); background: transparent; border: 0; border-bottom: 1px solid var(--line); padding: .7rem 0; border-radius: 0; transition: border-color .3s; resize: vertical; }
-  input::placeholder, textarea::placeholder { color: var(--faint); }
-  input:focus, textarea:focus { outline: none; border-color: var(--gold); }
-  input[aria-invalid=true], textarea[aria-invalid=true] { border-color: #d0614f; }
-  .pills { display: flex; flex-wrap: wrap; gap: .6rem; }
-  .pill input { position: absolute; opacity: 0; }
-  .pill span { display: inline-block; padding: .6rem 1.1rem; border-radius: 99px; border: 1px solid var(--line); font-size: .88rem; color: var(--muted); cursor: pointer; transition: all .3s; }
-  .pill input:checked + span { background: var(--gold); color: #0d0716; border-color: var(--gold); }
-  .pill input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 3px; }
-  .f-foot { display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
-  .f-status { color: var(--muted); font-size: .9rem; }
-  .ct-side { display: grid; gap: 1rem; }
-  .ct-card { display: grid; grid-template-columns: 1fr auto; gap: .2rem 1rem; padding: 1.5rem 1.75rem; border-radius: 20px; border: 1px solid var(--line-2); transition: border-color .4s, background-color .4s; }
-  .ct-card:hover { border-color: var(--gold); background: var(--bg-2); }
-  .ct-k { font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
-  .ct-v { font-family: var(--serif); font-size: 1.5rem; grid-row: 2; }
-  .ct-card .arrow { grid-row: 1 / 3; grid-column: 2; align-self: center; color: var(--gold); font-size: 1.3rem; }
-  .ct-loc { grid-template-columns: 1fr; }
-  .ct-lang { font-size: .85rem; color: var(--muted); }
-  .ct-note { margin-top: 1rem; padding: 1.75rem; border-radius: 20px; background: linear-gradient(140deg, rgba(164, 107, 255,.1), transparent); border: 1px solid var(--line); display: grid; gap: 1rem; }
-  .ct-note ol { margin: 0; padding-left: 1.2rem; color: var(--muted); display: grid; gap: .4rem; }
-  @media (max-width: 900px) { .ct { grid-template-columns: 1fr; } .f-row { grid-template-columns: 1fr; } }
+  .ct { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; padding-bottom: 6rem; }
+  .big-card { position: relative; overflow: hidden; display: grid; gap: .4rem; padding: clamp(2rem, 4vw, 3rem); border-radius: 28px; border: 1px solid var(--line); background: var(--bg-2); transition: border-color .4s, transform .6s var(--ease); }
+  .big-card::before { content: ''; position: absolute; inset: 0; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(164, 107, 255, .16), transparent 60%); pointer-events: none; }
+  .big-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+  .wa-card { background: linear-gradient(150deg, #1d1230, var(--bg-2) 70%); }
+  .bc-ic { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: rgba(164, 107, 255, .15); color: var(--gold-hi); margin-bottom: 1rem; }
+  .bc-ic :global(svg) { width: 26px; height: 26px; }
+  .bc-k { font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+  .bc-v { font-family: var(--serif); font-size: clamp(2.4rem, 4.5vw, 3.6rem); line-height: 1; }
+  .bc-s { color: var(--muted); }
+  .bc-go { margin-top: 1.5rem; font-size: .85rem; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-hi); }
+  .ct-info { grid-column: 1 / -1; display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; padding: clamp(1.75rem, 3vw, 2.5rem); border-radius: 24px; border: 1px solid var(--line-2); }
+  .ct-info ol { margin: 1rem 0 0; padding-left: 1.2rem; color: var(--muted); display: grid; gap: .4rem; }
+  .ct-loc { display: grid; gap: .4rem; align-content: start; }
+  .ct-loc p:first-of-type { font-family: var(--serif); font-size: 1.6rem; }
+  @media (max-width: 760px) { .ct, .ct-info { grid-template-columns: 1fr; } }
 </style>
-<script>
-  const form = document.querySelector<HTMLFormElement>('[data-form]')!;
-  const status = form.querySelector<HTMLElement>('[data-status]')!;
-  const pre = new URLSearchParams(location.search).get('package');
-  if (pre) form.querySelector<HTMLInputElement>(`input[data-id="${CSS.escape(pre)}"]`)?.click();
-
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    let ok = true;
-    form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[required]').forEach((el) => {
-      const bad = !el.value.trim() || (el.type === 'email' && !/^\S+@\S+\.\S+$/.test(el.value));
-      el.setAttribute('aria-invalid', String(bad));
-      if (bad) ok = false;
-    });
-    if (!ok) { status.textContent = 'Please fill in the highlighted fields.'; return; }
-    const data = new FormData(form);
-    if ((data.get('botcheck') as string)) return;
-    const key = form.dataset.key;
-    if (key) {
-      status.textContent = 'Sending…';
-      data.append('access_key', key);
-      try {
-        const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: data });
-        const json = await res.json();
-        if (json.success) { form.reset(); status.textContent = 'Thank you! We will be in touch within one working day.'; return; }
-        throw new Error();
-      } catch { status.textContent = 'Something went wrong. Please message us on WhatsApp instead.'; return; }
-    }
-    const msg = `Hi Elaventah!\n\nName: ${data.get('name')}\nBusiness: ${data.get('business') || '-'}\nEmail: ${data.get('email')}\nPhone: ${data.get('phone') || '-'}\nInterested in: ${data.get('package')}\n\n${data.get('message')}`;
-    window.open(`https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
-    status.textContent = 'Opening WhatsApp with your message. Prefer email? Write to ' + form.dataset.email;
-  });
-</script>
