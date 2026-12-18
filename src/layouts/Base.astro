@@ -22,7 +22,7 @@ const { preloader = false, ...seo } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <script is:inline>document.documentElement.classList.add('js');</script>
     <Seo {...seo} />
-    <meta name="theme-color" content="#0a0908" />
+    <meta name="theme-color" content="#08060c" />
     <meta name="author" content={site.legalName} />
     <meta name="format-detection" content="telephone=no" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -82,9 +82,9 @@ const { preloader = false, ...seo } = Astro.props;
   .pre { position: fixed; inset: 0; z-index: 150; background: var(--bg); display: grid; place-items: center; clip-path: inset(0 0 0 0); }
   .pre-in { display: grid; justify-items: center; gap: 1.2rem; }
   .pre img { width: 96px; height: 96px; }
-  .pre-word { font-family: var(--serif); letter-spacing: .5em; font-size: 1.15rem; color: var(--gold-hi); padding-left: .5em; }
+  .pre-word { font-family: var(--brand); letter-spacing: .5em; font-size: 1.15rem; color: var(--gold-hi); padding-left: .5em; }
   .pre-bar { width: 160px; height: 1px; background: var(--line); overflow: hidden; }
   .pre-bar span { display: block; height: 100%; background: var(--gold); transform: scaleX(0); transform-origin: left; }
-  .wa { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 50; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: #1f1a12; color: var(--gold-hi); border: 1px solid var(--line); box-shadow: 0 10px 40px rgba(0,0,0,.5); transition: background-color .3s, color .3s; }
-  .wa:hover { background: var(--gold); color: #120f0b; }
+  .wa { position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 50; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: #1c1228; color: var(--gold-hi); border: 1px solid var(--line); box-shadow: 0 10px 40px rgba(0,0,0,.5); transition: background-color .3s, color .3s; }
+  .wa:hover { background: var(--gold); color: #0d0716; }
 </style>

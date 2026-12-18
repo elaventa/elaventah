@@ -28,7 +28,7 @@ const { heading = true } = Astro.props;
   .sv-head { display: grid; gap: 1.5rem; max-width: 900px; margin-bottom: clamp(3rem, 6vw, 5rem); }
   .sv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line-2); border: 1px solid var(--line-2); border-radius: var(--radius); overflow: hidden; }
   .sv-card { position: relative; background: var(--bg); padding: clamp(1.75rem, 3vw, 2.75rem); display: grid; gap: 1rem; align-content: start; min-height: 340px; overflow: hidden; transition: background-color .5s; }
-  .sv-card::before { content: ''; position: absolute; inset: 0; background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 0%), rgba(216,181,122,.12), transparent 60%); opacity: 0; transition: opacity .5s; }
+  .sv-card::before { content: ''; position: absolute; inset: 0; background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 0%), rgba(164, 107, 255,.12), transparent 60%); opacity: 0; transition: opacity .5s; }
   .sv-card:hover::before { opacity: 1; }
   .sv-card:hover { background: var(--bg-2); }
   .sv-n { font-size: .75rem; letter-spacing: .2em; color: var(--faint); }

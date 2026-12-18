@@ -1,21 +1,24 @@
 @import '@fontsource-variable/cormorant-garamond/wght.css';
 @import '@fontsource-variable/cormorant-garamond/wght-italic.css';
 @import '@fontsource-variable/manrope/wght.css';
+@import '@fontsource/cinzel/400.css';
+@import '@fontsource/cinzel/500.css';
 
 :root {
-  --bg: #0a0908;
-  --bg-2: #110f0d;
-  --surface: #161310;
-  --ink: #f1ebe1;
-  --muted: #a39a8f;
-  --faint: #6c645b;
-  --gold: #d8b57a;
-  --gold-hi: #f4dcaa;
-  --gold-lo: #8c6b3d;
-  --line: rgba(216, 181, 122, 0.16);
-  --line-2: rgba(241, 235, 225, 0.08);
-  --gold-grad: linear-gradient(100deg, #8c6b3d 0%, #f4dcaa 40%, #d8b57a 60%, #8c6b3d 100%);
+  --bg: #08060c;
+  --bg-2: #0f0b16;
+  --surface: #140f1c;
+  --ink: #f1edf7;
+  --muted: #a49cb3;
+  --faint: #6d6480;
+  --gold: #a46bff;
+  --gold-hi: #dcc4ff;
+  --gold-lo: #5a2fa0;
+  --line: rgba(164, 107, 255, 0.16);
+  --line-2: rgba(241, 237, 247, 0.08);
+  --gold-grad: linear-gradient(100deg, #5a2fa0 0%, #dcc4ff 40%, #a46bff 60%, #5a2fa0 100%);
   --serif: 'Cormorant Garamond Variable', 'Cormorant Garamond', Georgia, serif;
+  --brand: 'Cinzel', 'Cormorant Garamond Variable', Georgia, serif;
   --sans: 'Manrope Variable', 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --pad: clamp(1.25rem, 4vw, 3.5rem);
@@ -44,7 +47,7 @@ body {
 img, svg, video { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
-::selection { background: var(--gold); color: #120f0b; }
+::selection { background: var(--gold); color: #0d0716; }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 4px; }
 
 h1, h2, h3, h4 { font-family: var(--serif); font-weight: 500; line-height: 1.02; letter-spacing: -0.01em; margin: 0; }
@@ -78,10 +81,10 @@ p { margin: 0; }
   transition: transform 0.5s var(--ease), background-color 0.4s, color 0.4s, border-color 0.4s;
   isolation: isolate; overflow: hidden;
 }
-.btn-gold { background: var(--gold); color: #15110b; }
+.btn-gold { background: var(--gold); color: #0d0716; }
 .btn-gold::before {
   content: ''; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(100deg, transparent 20%, rgba(255, 248, 230, 0.7) 50%, transparent 80%);
+  background: linear-gradient(100deg, transparent 20%, rgba(245, 238, 255, 0.7) 50%, transparent 80%);
   transform: translateX(-120%); transition: transform 0.9s var(--ease);
 }
 .btn-gold:hover::before { transform: translateX(120%); }
@@ -110,15 +113,15 @@ p { margin: 0; }
 
 /* cursor */
 .cursor { position: fixed; top: 0; left: 0; z-index: 100; pointer-events: none; mix-blend-mode: difference; display: none; opacity: 0; }
-.cursor-dot { width: 8px; height: 8px; border-radius: 50%; background: #f4dcaa; transform: translate(-50%, -50%); }
+.cursor-dot { width: 8px; height: 8px; border-radius: 50%; background: #dcc4ff; transform: translate(-50%, -50%); }
 .cursor-ring {
   position: fixed; top: 0; left: 0; width: 44px; height: 44px; border-radius: 50%;
-  border: 1px solid rgba(244, 220, 170, 0.6); transform: translate(-50%, -50%);
+  border: 1px solid rgba(220, 196, 255, 0.6); transform: translate(-50%, -50%);
   transition: width 0.35s var(--ease), height 0.35s var(--ease), background-color 0.35s;
-  display: grid; place-items: center; font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: #0a0908;
+  display: grid; place-items: center; font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: #08060c;
 }
-.cursor.is-hover .cursor-ring { width: 72px; height: 72px; background: rgba(244, 220, 170, 0.15); }
-.cursor.is-view .cursor-ring { width: 96px; height: 96px; background: #f4dcaa; border-color: transparent; }
+.cursor.is-hover .cursor-ring { width: 72px; height: 72px; background: rgba(220, 196, 255, 0.15); }
+.cursor.is-view .cursor-ring { width: 96px; height: 96px; background: #dcc4ff; border-color: transparent; }
 @media (hover: hover) and (pointer: fine) { .cursor { display: block; } }
 
 /* cards */

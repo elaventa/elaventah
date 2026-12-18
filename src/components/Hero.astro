@@ -7,7 +7,7 @@ import { site } from '../data/site';
 
   <div class="wrap hero-top">
     <h1 class="h1">
-      <span class="eyebrow kicker" data-hero-fade>Website design &amp; development studio</span>
+      <span class="eyebrow kicker" data-hero-fade>Web design &amp; development · Kerala</span>
       <span class="big" data-split data-split-now data-delay="0.15">It all starts with a <span class="italic gold">handshake.</span></span>
     </h1>
   </div>
@@ -16,21 +16,21 @@ import { site } from '../data/site';
     <svg viewBox="0 0 800 500" preserveAspectRatio="xMidYMid meet" class="hs" data-hs>
       <defs>
         <linearGradient id="hsg" x1="0" x2="800" y1="0" y2="0" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stop-color="#5e4728" stop-opacity="0" />
-          <stop offset=".22" stop-color="#8c6b3d" />
-          <stop offset=".5" stop-color="#f6e1b4" />
-          <stop offset=".78" stop-color="#8c6b3d" />
-          <stop offset="1" stop-color="#5e4728" stop-opacity="0" />
+          <stop offset="0" stop-color="#2e1656" stop-opacity="0" />
+          <stop offset=".22" stop-color="#5a2fa0" />
+          <stop offset=".5" stop-color="#e6d4ff" />
+          <stop offset=".78" stop-color="#5a2fa0" />
+          <stop offset="1" stop-color="#2e1656" stop-opacity="0" />
         </linearGradient>
         <linearGradient id="shine" x1="-300" x2="-100" y1="0" y2="0" gradientUnits="userSpaceOnUse" data-shine>
           <stop offset="0" stop-color="#fff" stop-opacity="0" />
-          <stop offset=".5" stop-color="#fff6e0" stop-opacity=".95" />
+          <stop offset=".5" stop-color="#f6efff" stop-opacity=".95" />
           <stop offset="1" stop-color="#fff" stop-opacity="0" />
         </linearGradient>
         <filter id="glow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="5" /></filter>
         <radialGradient id="clasp" cx="380" cy="270" r="160" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stop-color="#f4dcaa" stop-opacity=".35" />
-          <stop offset="1" stop-color="#f4dcaa" stop-opacity="0" />
+          <stop offset="0" stop-color="#dcc4ff" stop-opacity=".35" />
+          <stop offset="1" stop-color="#dcc4ff" stop-opacity="0" />
         </radialGradient>
       </defs>
       <circle cx="380" cy="270" r="160" fill="url(#clasp)" class="clasp-glow" />
@@ -72,7 +72,7 @@ import { site } from '../data/site';
         <use href="#hr" class="shine-r" />
       </g>
       <g class="spark" transform="translate(372 226)">
-        <path d="M0,-22 L3,-3 L22,0 L3,3 L0,22 L-3,3 L-22,0 L-3,-3 Z" fill="#fff3d6" />
+        <path d="M0,-22 L3,-3 L22,0 L3,3 L0,22 L-3,3 L-22,0 L-3,-3 Z" fill="#f3eaff" />
         <circle r="3" fill="#fff" />
       </g>
     </svg>
@@ -89,7 +89,7 @@ import { site } from '../data/site';
       <li><span>✦</span> Free live demo</li>
       <li><span>✦</span> Pay after approval</li>
       <li><span>✦</span> SEO built in</li>
-      <li><span>✦</span> Support that stays</li>
+      <li><span>✦</span> Malayalam &amp; English support</li>
     </ul>
   </div>
 
@@ -98,7 +98,7 @@ import { site } from '../data/site';
 <style>
   .hero { position: relative; min-height: 100svh; padding-top: clamp(6.5rem, 12vh, 9rem); padding-bottom: 3rem; display: flex; flex-direction: column; overflow: hidden; isolation: isolate; }
   .dust { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
-  .halo { position: absolute; left: 50%; top: 52%; width: min(1100px, 120vw); aspect-ratio: 1.6; transform: translate(-50%, -50%); background: radial-gradient(ellipse at center, rgba(216,181,122,.13), transparent 62%); z-index: -2; pointer-events: none; }
+  .halo { position: absolute; left: 50%; top: 52%; width: min(1100px, 120vw); aspect-ratio: 1.6; transform: translate(-50%, -50%); background: radial-gradient(ellipse at center, rgba(164, 107, 255,.13), transparent 62%); z-index: -2; pointer-events: none; }
   .hero-top { text-align: center; position: relative; z-index: 2; }
   .h1 { display: grid; justify-items: center; gap: 1.4rem; }
   .kicker { font-family: var(--sans); line-height: 1.2; }
@@ -161,8 +161,8 @@ import { site } from '../data/site';
       else { p.vx *= 0.985; p.vy = p.vy * 0.985 + (-0.12 - p.r * 0.05) * 0.015; if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; } if (p.x < -10) p.x = W + 10; if (p.x > W + 10) p.x = -10; }
       const a = p.a * p.life;
       ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(244, 220, 170, ${a})`; ctx.fill();
-      if (p.r > 1.4) { ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 3.5, 0, Math.PI * 2); ctx.fillStyle = `rgba(216, 181, 122, ${a * 0.08})`; ctx.fill(); }
+      ctx.fillStyle = `rgba(220, 196, 255, ${a})`; ctx.fill();
+      if (p.r > 1.4) { ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 3.5, 0, Math.PI * 2); ctx.fillStyle = `rgba(164, 107, 255, ${a * 0.08})`; ctx.fill(); }
     }
   };
   if (!reduce) gsap.ticker.add(tick); else tick();
@@ -193,17 +193,17 @@ import { site } from '../data/site';
     gsap.set('.shine', { opacity: 0 });
 
     const intro = () => {
-      const tl = gsap.timeline({ delay: 0.25 });
+      const tl = gsap.timeline({ delay: 0.05 });
       tl.to('.kicker', { opacity: 1, y: 0, duration: 1, ease: 'expo.out' }, 0)
-        .to(paths, { strokeDashoffset: 0, duration: 2.1, ease: 'power2.inOut', stagger: 0.035 }, 0.2)
-        .to('[data-hand]', { x: 0, duration: 2.2, ease: 'expo.out' }, 0.3)
-        .to('.glowlayer', { opacity: 0.55, duration: 1 }, 1.6)
-        .to('.clasp-glow', { opacity: 1, duration: 0.6, ease: 'power2.out' }, 2.1)
-        .fromTo('.spark', { opacity: 0, scale: 0, rotate: -45 }, { opacity: 1, scale: 1.2, rotate: 45, duration: 0.5, ease: 'back.out(3)', onStart: burst }, 2.15)
-        .to('.spark', { opacity: 0, scale: 0.4, duration: 0.8, ease: 'power2.in' }, 2.75)
-        .to('.shine', { opacity: 1, duration: 0.01 }, 2.2)
-        .fromTo(shine, { attr: { x1: -300, x2: -100 } }, { attr: { x1: 900, x2: 1100 }, duration: 1.6, ease: 'power2.inOut' }, 2.2)
-        .to([...fades].slice(1), { opacity: 1, y: 0, duration: 1.1, ease: 'expo.out', stagger: 0.09 }, 1.1);
+        .to(paths, { strokeDashoffset: 0, duration: 1.7, ease: 'power2.inOut', stagger: 0.03 }, 0.1)
+        .to('[data-hand]', { x: 0, duration: 1.9, ease: 'expo.out' }, 0.1)
+        .to('.glowlayer', { opacity: 0.55, duration: 1 }, 1.2)
+        .to('.clasp-glow', { opacity: 1, duration: 0.6, ease: 'power2.out' }, 1.7)
+        .fromTo('.spark', { opacity: 0, scale: 0, rotate: -45 }, { opacity: 1, scale: 1.2, rotate: 45, duration: 0.5, ease: 'back.out(3)', onStart: burst }, 1.75)
+        .to('.spark', { opacity: 0, scale: 0.4, duration: 0.8, ease: 'power2.in' }, 2.35)
+        .to('.shine', { opacity: 1, duration: 0.01 }, 1.8)
+        .fromTo(shine, { attr: { x1: -300, x2: -100 } }, { attr: { x1: 900, x2: 1100 }, duration: 1.6, ease: 'power2.inOut' }, 1.8)
+        .to([...fades].slice(1), { opacity: 1, y: 0, duration: 1.1, ease: 'expo.out', stagger: 0.07 }, 0.25);
       // idle shimmer + gentle breathing
       tl.add(() => {
         gsap.to(shine, { attr: { x1: 900, x2: 1100 }, startAt: { attr: { x1: -300, x2: -100 } }, duration: 2.4, ease: 'power2.inOut', repeat: -1, repeatDelay: 3.5 });

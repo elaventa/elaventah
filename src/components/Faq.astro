@@ -31,7 +31,7 @@ const { items, title = 'Questions, answered.', eyebrow = 'FAQ' } = Astro.props;
   summary i { position: relative; flex: 0 0 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); transition: transform .5s var(--ease), background-color .3s; }
   summary i::before, summary i::after { content: ''; position: absolute; left: 50%; top: 50%; width: 12px; height: 1px; background: var(--gold); transform: translate(-50%, -50%); }
   summary i::after { transform: translate(-50%, -50%) rotate(90deg); transition: transform .5s var(--ease); }
-  details[open] summary i { transform: rotate(180deg); background: rgba(216,181,122,.1); }
+  details[open] summary i { transform: rotate(180deg); background: rgba(164, 107, 255,.1); }
   details[open] summary i::after { transform: translate(-50%, -50%) rotate(0); }
   .fq-a { color: var(--muted); padding: 0 3rem 1.8rem 0; max-width: 62ch; }
   details[open] .fq-a { animation: fqIn .6s var(--ease); }

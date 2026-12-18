@@ -37,12 +37,12 @@ const { heading = true } = Astro.props;
   .pk-head .lede { max-width: 60ch; }
   .pk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; align-items: stretch; }
   .pk-card { position: relative; display: flex; flex-direction: column; gap: 1.4rem; padding: clamp(1.75rem, 3vw, 2.5rem); border-radius: 26px; background: var(--bg-2); border: 1px solid var(--line-2); overflow: hidden; isolation: isolate; }
-  .pk-card::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(500px circle at var(--mx, 50%) var(--my, -20%), rgba(216,181,122,.1), transparent 55%); }
-  .pk-card.feat { background: linear-gradient(180deg, #1c1813, #120f0c); border-color: transparent; }
+  .pk-card::before { content: ''; position: absolute; inset: 0; z-index: -1; background: radial-gradient(500px circle at var(--mx, 50%) var(--my, -20%), rgba(164, 107, 255,.1), transparent 55%); }
+  .pk-card.feat { background: linear-gradient(180deg, #1b1328, #110c18); border-color: transparent; }
   .pk-card.feat::after { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: conic-gradient(from var(--ang, 0deg), transparent 0 60%, var(--gold) 75%, var(--gold-hi) 80%, transparent 95%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: spin 6s linear infinite; pointer-events: none; }
   @property --ang { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
   @keyframes spin { to { --ang: 360deg; } }
-  .badge { position: absolute; top: 1.5rem; right: 1.5rem; font-size: .68rem; letter-spacing: .18em; text-transform: uppercase; padding: .4rem .8rem; border-radius: 99px; background: rgba(216,181,122,.14); color: var(--gold-hi); }
+  .badge { position: absolute; top: 1.5rem; right: 1.5rem; font-size: .68rem; letter-spacing: .18em; text-transform: uppercase; padding: .4rem .8rem; border-radius: 99px; background: rgba(164, 107, 255,.14); color: var(--gold-hi); }
   .pk-name { font-size: 2.4rem; }
   .pk-pages { color: var(--gold); font-size: .85rem; letter-spacing: .08em; margin-top: .35rem; }
   .pk-price { display: flex; align-items: baseline; gap: .75rem; flex-wrap: wrap; padding-block: 1.2rem; border-block: 1px solid var(--line-2); }

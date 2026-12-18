@@ -3,9 +3,11 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import Marquee from '../components/Marquee.astro';
 import CtaBand from '../components/CtaBand.astro';
+import Team from '../components/Team.astro';
+import Testimonials from '../components/Testimonials.astro';
 import { breadcrumbs, webPage } from '../data/schema';
 
-const title = 'About Elaventah: A Web Studio Built on Handshakes';
+const title = 'About Elaventah: A Kerala Web Studio Built on Handshakes';
 const description = 'Elaventah is a web design and development studio built on one idea: show the work before asking for payment. Meet the values and the engineering discipline behind every site.';
 const values = [
   { t: 'Craft over templates', p: 'Every layout, colour and interaction is chosen for your business. If it looks like everyone else, it is not finished.' },
@@ -18,7 +20,7 @@ const aboutLd = { ...webPage(title, '/about/', description, 'AboutPage') };
 <Base title={title} description={description} jsonLd={[aboutLd, breadcrumbs([{ name: 'About', path: '/about/' }])]}>
   <PageHero eyebrow="About us" crumbs={[{ name: 'About', href: '/about/' }]}>
     <Fragment slot="title">A studio built on <span class="italic gold">a handshake.</span></Fragment>
-    <Fragment slot="lede">Elaventah exists because good websites should not be a gamble. We believe you should see the real thing, working, before you pay a single rupee.</Fragment>
+    <Fragment slot="lede">Elaventah exists because good websites should not be a gamble. We are a small studio from Kerala who believe you should see the real thing, working, before you pay a single rupee.</Fragment>
   </PageHero>
 
   <section class="section story">
@@ -52,18 +54,20 @@ const aboutLd = { ...webPage(title, '/about/', description, 'AboutPage') };
       </div>
     </div>
   </section>
+  <Team />
+  <Testimonials />
   <CtaBand title="Let’s build something you are proud of." />
 </Base>
 <style>
   .story-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(2rem, 7vw, 7rem); align-items: center; }
-  .story-mark { aspect-ratio: 1; border-radius: 32px; border: 1px solid var(--line); background: radial-gradient(circle at 50% 45%, rgba(216,181,122,.14), transparent 65%), var(--bg-2); display: grid; place-items: center; padding: 15%; }
+  .story-mark { aspect-ratio: 1; border-radius: 32px; border: 1px solid var(--line); background: radial-gradient(circle at 50% 45%, rgba(164, 107, 255,.14), transparent 65%), var(--bg-2); display: grid; place-items: center; padding: 15%; }
   .story-mark img { width: 100%; height: auto; filter: drop-shadow(0 20px 40px rgba(0,0,0,.5)); }
   .story-text { display: grid; gap: 1.4rem; }
   .story-text p { color: var(--muted); font-size: 1.1rem; }
   .vals-h { margin: 1.5rem 0 clamp(3rem, 5vw, 4rem); max-width: 16ch; }
   .vals-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
   .val { position: relative; overflow: hidden; padding: clamp(2rem, 3.5vw, 3rem); border-radius: 24px; border: 1px solid var(--line-2); background: var(--bg-2); display: grid; gap: .9rem; }
-  .val::before { content: ''; position: absolute; inset: 0; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(216,181,122,.1), transparent 60%); pointer-events: none; }
+  .val::before { content: ''; position: absolute; inset: 0; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(164, 107, 255,.1), transparent 60%); pointer-events: none; }
   .val-n { font-family: var(--serif); font-style: italic; color: var(--gold); font-size: 1.3rem; }
   .val h3 { font-size: 2.1rem; }
   .val p { color: var(--muted); }

@@ -21,7 +21,7 @@ import WorkCover from './WorkCover.astro';
               <h3 class="wk-t">{w.name}</h3>
               <p class="wk-s">{w.summary}</p>
               <ul class="wk-tags">{w.scope.slice(0, 4).map((s) => <li>{s}</li>)}</ul>
-              <span class="wk-cta">Case study <span class="arrow">→</span></span>
+              <span class="wk-cta">Case study <span class="arrow">→</span>{w.url && <span class="wk-live"> · Live site ↗</span>}</span>
             </div>
           </a>
         </article>
@@ -45,6 +45,7 @@ import WorkCover from './WorkCover.astro';
   .wk-s { color: var(--muted); }
   .wk-tags { list-style: none; padding: 0; margin: .5rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem; }
   .wk-tags li { font-size: .75rem; padding: .35rem .8rem; border: 1px solid var(--line); border-radius: 99px; color: var(--muted); }
+  .wk-live { color: var(--muted); }
   .wk-cta { margin-top: auto; font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-hi); }
   @media (max-width: 900px) {
     .wk-in { grid-template-columns: 1fr; min-height: 0; }

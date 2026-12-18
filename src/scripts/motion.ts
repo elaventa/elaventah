@@ -56,7 +56,7 @@ document.querySelectorAll<HTMLElement>('[data-split]').forEach((el) => {
   const delay = parseFloat(el.dataset.delay ?? '0');
   const immediate = el.hasAttribute('data-split-now');
   gsap.set(words, { yPercent: 110 });
-  const anim = { yPercent: 0, duration: 1.2, ease: 'expo.out', stagger: 0.045, delay };
+  const anim = { yPercent: 0, duration: immediate ? 0.9 : 1.2, ease: 'expo.out', stagger: immediate ? 0.03 : 0.045, delay: immediate ? 0 : delay };
   if (immediate) {
     window.addEventListener('intro:done', () => gsap.to(words, anim), { once: true });
   } else {
