@@ -7,7 +7,7 @@ import Team from '../components/Team.astro';
 import Testimonials from '../components/Testimonials.astro';
 import { breadcrumbs, webPage } from '../data/schema';
 
-const title = 'About Elaventah: A Kerala Web Studio Built on Handshakes';
+const title = 'About Elaventah: A Web Studio from India Built on Handshakes';
 const description = 'Elaventah is a web design and development studio built on one idea: show the work before asking for payment. Meet the values and the engineering discipline behind every site.';
 const values = [
   { t: 'Craft over templates', p: 'Every layout, colour and interaction is chosen for your business. If it looks like everyone else, it is not finished.' },
@@ -20,7 +20,7 @@ const aboutLd = { ...webPage(title, '/about/', description, 'AboutPage') };
 <Base title={title} description={description} jsonLd={[aboutLd, breadcrumbs([{ name: 'About', path: '/about/' }])]}>
   <PageHero eyebrow="About us" crumbs={[{ name: 'About', href: '/about/' }]}>
     <Fragment slot="title">A studio built on <span class="italic gold">a handshake.</span></Fragment>
-    <Fragment slot="lede">Elaventah exists because good websites should not be a gamble. We are a small studio from Kerala who believe you should see the real thing, working, before you pay a single rupee.</Fragment>
+    <Fragment slot="lede">Elaventah exists because good websites should not be a gamble. We are a small studio from India who believe you should see the real thing, working, before you pay a single rupee.</Fragment>
   </PageHero>
 
   <section class="section story">

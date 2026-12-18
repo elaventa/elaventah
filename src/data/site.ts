@@ -10,15 +10,13 @@ export const site = {
   tagline: 'Websites that close the deal.',
   motto: 'Your vision. Our craft. One handshake.',
   description:
-    'Elaventah is a website design and development studio based in Kerala. We build fast, beautiful, SEO-ready websites for growing businesses, starting at ₹2,999. You only pay once you are happy with the result.',
+    'Elaventah is a website design and development studio. We build fast, beautiful, SEO-ready websites for growing businesses, starting at ₹2,999. You only pay once you are happy with the result.',
   // TODO: replace with your real contact details before going live
   email: 'hello@elaventah.com',
   phone: '+91 90616 64606',
   whatsapp: '919061664606', // country code + number, digits only
-  // TODO: add your town/city, e.g. 'Kochi'
   city: '',
-  region: 'Kerala',
-  location: 'Kerala, India · Working with clients across India and abroad',
+  location: 'India · Working with clients across India and abroad',
   languages: ['Malayalam', 'English'],
   country: 'IN',
   founded: '2026',
@@ -179,7 +177,7 @@ export const services: Service[] = [
     slug: 'website-design',
     title: 'Website Design',
     short: 'Distinctive, conversion-focused design that makes your brand look like the obvious choice.',
-    metaTitle: 'Website Design Company in Kerala | Custom, Mobile-First',
+    metaTitle: 'Website Design Company in India | Custom, Mobile-First',
     metaDescription:
       'Custom website design that looks premium on every screen and turns visitors into enquiries. No templates. Packages from ₹2,999.',
     intro:
@@ -201,7 +199,7 @@ export const services: Service[] = [
     slug: 'website-development',
     title: 'Website Development',
     short: 'Modern, lightning-fast sites engineered with today’s best web technology.',
-    metaTitle: 'Website Development Company in Kerala | Fast & SEO-Ready',
+    metaTitle: 'Website Development Company in India | Fast & SEO-Ready',
     metaDescription:
       'Website development with modern frameworks like Astro and Next.js. Fast loading, secure, SEO-ready and easy to grow. Pay only after approval.',
     intro:
@@ -223,7 +221,7 @@ export const services: Service[] = [
     slug: 'ecommerce-websites',
     title: 'E-commerce Websites',
     short: 'Online stores that make buying feel effortless, from catalogue to checkout.',
-    metaTitle: 'E-commerce Website Development in Kerala | Online Stores',
+    metaTitle: 'E-commerce Website Development in India | Online Stores',
     metaDescription:
       'E-commerce websites with smooth checkout, online payments, inventory and order management. Custom online stores built to sell.',
     intro:
@@ -245,7 +243,7 @@ export const services: Service[] = [
     slug: 'seo',
     title: 'SEO & Google Visibility',
     short: 'Technical and on-page SEO that helps the right customers find you on Google and AI search.',
-    metaTitle: 'SEO Services in Kerala | Technical & Local SEO',
+    metaTitle: 'SEO Services in India | Technical & Local SEO',
     metaDescription:
       'SEO services that get your website found: technical SEO, schema markup, Google Business Profile, Search Console and content that ranks.',
     intro:
@@ -267,7 +265,7 @@ export const services: Service[] = [
     slug: 'landing-pages',
     title: 'Landing Pages',
     short: 'Single-purpose pages for launches, ads and campaigns, built to turn clicks into customers.',
-    metaTitle: 'Landing Page Design in Kerala | Campaign Pages That Convert',
+    metaTitle: 'Landing Page Design in India | Campaign Pages That Convert',
     metaDescription:
       'High-converting landing pages for ads, launches and events. Fast, focused and designed to turn clicks into enquiries. From ₹2,999.',
     intro:
@@ -288,7 +286,7 @@ export const services: Service[] = [
     slug: 'website-maintenance',
     title: 'Maintenance & IT Support',
     short: 'Updates, fixes, backups and advice, so your site never goes stale.',
-    metaTitle: 'Website Maintenance & IT Support in Kerala',
+    metaTitle: 'Website Maintenance & IT Support in India',
     metaDescription:
       'Ongoing website maintenance and IT support: content updates, fixes, security, backups, uptime and expert advice when you need it.',
     intro:
@@ -383,7 +381,7 @@ export const faqs = [
   { q: 'Will my website be mobile-friendly and SEO-ready?', a: 'Always. Every site is designed mobile-first, built for speed and set up with meta tags, sitemaps and structured data so Google can understand it.' },
   { q: 'Can I update the website myself?', a: 'For Custom projects we can add a content management system or admin panel so you can edit text, images and listings without code.' },
   { q: 'What happens after launch?', a: 'We hand over all logins and files, and support you for free for 30 to 60 days depending on your package. After that, flexible maintenance and IT support is available.' },
-  { q: 'Where are you based?', a: 'We are based in Kerala, India, and work with clients across India and abroad over WhatsApp, phone, email and video calls. We are happy to talk in Malayalam or English.' },
+  { q: 'Where are you based?', a: 'We are based in India and work with clients across India and abroad over WhatsApp, phone, email and video calls. We are happy to talk in Malayalam or English.' },
 ];
 
 export const marquee = ['Website Design', 'Development', 'E-commerce', 'SEO', 'Landing Pages', 'IT Support', 'Brand Presence', 'Performance'];
