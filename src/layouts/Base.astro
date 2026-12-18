@@ -40,22 +40,33 @@ const { preloader = false, ...seo } = Astro.props;
         <div class="pre-in">
           <svg class="pre-mark" viewBox="0 0 512 512">
             <defs>
-              <filter id="pre-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" /></filter>
+              <linearGradient id="snk-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6d4ff" /><stop offset=".45" stop-color="#9d62f5" /><stop offset="1" stop-color="#4a1f96" /></linearGradient>
+              <filter id="snk-glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
               <mask id="pre-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
                 <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
-                  <path class="mr" stroke-width="22" d="M18,39 L200,41" />
-                  <path class="mr" stroke-width="46" d="M100,40 L100,366" />
-                  <path class="mr" stroke-width="20" d="M36,368 L152,368" />
-                  <path class="mr" stroke-width="36" d="M190,40 C262,40 306,74 306,128 C306,180 256,204 204,216" />
-                  <path class="mr" stroke-width="30" d="M206,216 C140,230 64,256 30,300 C16,322 12,338 14,350" />
-                  <path class="mr" stroke-width="36" d="M214,258 C262,302 326,366 380,420 C420,452 466,468 508,466" />
-                  <path class="ms" stroke-width="40" d="M422,122 C392,108 352,98 312,100 C250,102 196,118 170,150 C150,178 162,206 196,226 C236,250 300,272 362,302 C404,322 412,354 396,384 C380,410 340,426 290,432 C240,436 190,408 140,410 C118,412 104,424 90,434" />
+                  <path stroke-width="22" d="M18,39 L200,41" />
+                  <path stroke-width="46" d="M100,40 L100,366" />
+                  <path stroke-width="20" d="M36,368 L152,368" />
+                  <path stroke-width="36" d="M190,40 C262,40 306,74 306,128 C306,180 256,204 204,216" />
+                  <path stroke-width="30" d="M206,216 C140,230 64,256 30,300 C16,322 12,338 14,350" />
+                  <path stroke-width="36" d="M214,258 C262,302 326,366 380,420 C420,452 466,468 508,466" />
+                  <path class="ms" stroke-width="44" d="M560,150 C520,136 470,128 422,122 C392,108 352,98 312,100 C250,102 196,118 170,150 C150,178 162,206 196,226 C236,250 300,272 362,302 C404,322 412,354 396,384 C380,410 340,426 290,432 C240,436 190,408 140,410 C118,412 104,424 90,434" />
                 </g>
               </mask>
             </defs>
             <image href="/brand/mark.png" width="512" height="512" mask="url(#pre-mask)" />
-            <circle class="pre-head" r="16" fill="#cdb0ff" filter="url(#pre-glow)" />
-            <circle class="pre-head2" r="5" fill="#fff" />
+            <g class="snk" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#snk-glow)">
+              <path class="snk-b" data-len=".95" stroke="url(#snk-g)" stroke-width="6" d="M560,150 C520,136 470,128 422,122 C392,108 352,98 312,100 C250,102 196,118 170,150 C150,178 162,206 196,226 C236,250 300,272 362,302 C404,322 412,354 396,384 C380,410 340,426 290,432 C240,436 190,408 140,410 C118,412 104,424 90,434" />
+              <path class="snk-b" data-len=".7" stroke="url(#snk-g)" stroke-width="11" d="M560,150 C520,136 470,128 422,122 C392,108 352,98 312,100 C250,102 196,118 170,150 C150,178 162,206 196,226 C236,250 300,272 362,302 C404,322 412,354 396,384 C380,410 340,426 290,432 C240,436 190,408 140,410 C118,412 104,424 90,434" />
+              <path class="snk-b" data-len=".42" stroke="url(#snk-g)" stroke-width="16" d="M560,150 C520,136 470,128 422,122 C392,108 352,98 312,100 C250,102 196,118 170,150 C150,178 162,206 196,226 C236,250 300,272 362,302 C404,322 412,354 396,384 C380,410 340,426 290,432 C240,436 190,408 140,410 C118,412 104,424 90,434" />
+              <path class="snk-b" data-len=".42" stroke="#fff" stroke-opacity=".55" stroke-width="2.5" d="M560,150 C520,136 470,128 422,122 C392,108 352,98 312,100 C250,102 196,118 170,150 C150,178 162,206 196,226 C236,250 300,272 362,302 C404,322 412,354 396,384 C380,410 340,426 290,432 C240,436 190,408 140,410 C118,412 104,424 90,434" transform="translate(0 -4)" />
+              <g class="snk-head">
+                <path d="M-10,-8 C-2,-12 10,-9 19,-3 C23,-1 23,1 19,3 C10,9 -2,12 -10,8 Z" fill="url(#snk-g)" stroke="#e6d4ff" stroke-width="1" />
+                <ellipse cx="7" cy="-4" rx="2.6" ry="1.6" fill="#120822" />
+                <ellipse cx="7" cy="4" rx="2.6" ry="1.6" fill="#120822" />
+                <path class="snk-tongue" d="M21,0 L29,0 M29,0 L33,-3 M29,0 L33,3" stroke="#f3c6ff" stroke-width="1.2" />
+              </g>
+            </g>
           </svg>
           <div class="pre-word">ELAVENTAH</div>
           <div class="pre-streak"><span></span></div>
@@ -83,39 +94,46 @@ const { preloader = false, ...seo } = Astro.props;
         const done = () => { if (finished) return; finished = true; pre.remove(); document.documentElement.classList.remove('pre-lock'); window.dispatchEvent(new Event('intro:done')); };
         const play = () => {
           document.documentElement.classList.add('pre-lock');
-          const rs = pre.querySelectorAll<SVGPathElement>('.mr');
-          const snake = pre.querySelector<SVGPathElement>('.ms')!;
-          const heads = pre.querySelectorAll<SVGCircleElement>('.pre-head, .pre-head2');
-          [...rs, snake].forEach((p) => { const l = p.getTotalLength(); p.style.strokeDasharray = `${l} ${l}`; p.style.strokeDashoffset = `${l}`; });
-          const L = snake.getTotalLength();
-          const prog = { t: 0 };
-          const moveHead = () => {
-            const pt = snake.getPointAtLength(prog.t * L);
-            heads.forEach((h) => { h.setAttribute('cx', String(pt.x)); h.setAttribute('cy', String(pt.y)); });
+          const reveal = pre.querySelector<SVGPathElement>('.ms')!;
+          const bodies = [...pre.querySelectorAll<SVGPathElement>('.snk-b')];
+          const head = pre.querySelector<SVGGElement>('.snk-head')!;
+          const tongue = pre.querySelector<SVGPathElement>('.snk-tongue')!;
+          const L = reveal.getTotalLength();
+          const SEG = 230; // visible body length of the moving snake
+          reveal.style.strokeDasharray = `${L} ${L}`;
+          reveal.style.strokeDashoffset = `${L}`;
+          const st = { h: 0 };
+          const update = () => {
+            const h = st.h;
+            // real artwork appears just behind the moving snake
+            reveal.style.strokeDashoffset = `${L - Math.max(0, h - 30)}`;
+            bodies.forEach((b) => {
+              const seg = SEG * parseFloat(b.dataset.len!);
+              b.style.strokeDasharray = `${seg} ${L * 2}`;
+              b.style.strokeDashoffset = `${seg - h}`;
+            });
+            const p = reveal.getPointAtLength(Math.min(h, L));
+            const q = reveal.getPointAtLength(Math.min(h + 1, L));
+            const ang = Math.atan2(q.y - p.y, q.x - p.x);
+            // serpentine side-to-side sway of the head
+            const sway = Math.sin(h / 14) * 3.5;
+            const x = p.x - Math.sin(ang) * sway, y = p.y + Math.cos(ang) * sway;
+            head.setAttribute('transform', `translate(${x} ${y}) rotate(${(ang * 180) / Math.PI + Math.cos(h / 14) * 12})`);
+            tongue.style.opacity = Math.sin(h / 9) > 0.3 ? '1' : '0';
           };
-          moveHead();
+          update();
           const tl = gsap.timeline({ onComplete: done });
-          tl.fromTo('.pre-mark', { scale: 0.92, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: 'power2.out' }, 0)
-            // 1. the R writes itself (~2s)
-            .to(rs[1], { strokeDashoffset: 0, duration: 0.7, ease: 'power2.inOut' }, 0.15)
-            .to(rs[0], { strokeDashoffset: 0, duration: 0.5, ease: 'power2.out' }, 0.4)
-            .to(rs[2], { strokeDashoffset: 0, duration: 0.4, ease: 'power2.out' }, 0.75)
-            .to(rs[3], { strokeDashoffset: 0, duration: 0.7, ease: 'power2.inOut' }, 0.8)
-            .to(rs[4], { strokeDashoffset: 0, duration: 0.6, ease: 'power2.in' }, 1.4)
-            .to(rs[5], { strokeDashoffset: 0, duration: 0.7, ease: 'power2.inOut' }, 1.5)
-            // 2. the snake slithers through the R, head first (~2s)
-            .fromTo(heads, { opacity: 0 }, { opacity: 1, duration: 0.25 }, 2.2)
-            .to(prog, { t: 1, duration: 2.1, ease: 'sine.inOut', onUpdate: () => { snake.style.strokeDashoffset = `${L * (1 - prog.t)}`; moveHead(); } }, 2.25)
-            .to(heads, { opacity: 0, scale: 2.5, transformOrigin: 'center', duration: 0.4, ease: 'power2.out' }, 4.35)
-            // 3. glint, wordmark and flare
-            .fromTo('.pre-mark', { filter: 'brightness(1)' }, { filter: 'brightness(1.8) drop-shadow(0 0 24px rgba(180,140,255,.9))', duration: 0.3, yoyo: true, repeat: 1, ease: 'power2.out' }, 4.35)
-            .fromTo('.pre-word', { letterSpacing: '1.1em', opacity: 0 }, { letterSpacing: '0.5em', opacity: 1, duration: 0.9, ease: 'expo.out' }, 4.3)
-            .fromTo('.pre-streak span', { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.8, ease: 'expo.out' }, 4.45)
-            // 4. curtain lifts
-            .to('.pre-in', { y: -30, opacity: 0, duration: 0.45, ease: 'power3.in' }, 5.4)
-            .to(pre, { clipPath: 'inset(0 0 100% 0)', duration: 0.8, ease: 'expo.inOut' }, 5.55);
+          tl.fromTo('.pre-mark', { scale: 0.94, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: 'power2.out' }, 0)
+            // the snake slithers in from the right, through the R, into the logo
+            .to(st, { h: L, duration: 1.7, ease: 'power1.inOut', onUpdate: update }, 0.2)
+            .to('.snk', { opacity: 0, duration: 0.35, ease: 'power2.out' }, 1.8)
+            .fromTo('.pre-mark', { filter: 'brightness(1)' }, { filter: 'brightness(1.7) drop-shadow(0 0 22px rgba(180,140,255,.9))', duration: 0.25, yoyo: true, repeat: 1, ease: 'power2.out' }, 1.85)
+            .fromTo('.pre-word', { letterSpacing: '1.1em', opacity: 0 }, { letterSpacing: '0.5em', opacity: 1, duration: 0.7, ease: 'expo.out' }, 1.85)
+            .fromTo('.pre-streak span', { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.6, ease: 'expo.out' }, 1.95)
+            .to('.pre-in', { y: -30, opacity: 0, duration: 0.4, ease: 'power3.in' }, 2.6)
+            .to(pre, { clipPath: 'inset(0 0 100% 0)', duration: 0.7, ease: 'expo.inOut' }, 2.7);
           pre.querySelector('[data-skip]')!.addEventListener('click', () => tl.progress(1));
-          setTimeout(() => { if (!finished) tl.progress(1); }, 12000);
+          setTimeout(() => { if (!finished) tl.progress(1); }, 8000);
         };
         if (reduce) {
           done();
